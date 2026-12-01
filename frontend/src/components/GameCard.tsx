@@ -6,10 +6,12 @@ type GameCardProps = {
   inLibrary: boolean
   disabled: boolean
   pending: boolean
+  /** The library request failed, so we don't know whether the game is already in it. */
+  libraryUnavailable?: boolean
   onAdd: (rawgId: number) => void
 }
 
-export function GameCard({ game, inLibrary, disabled, pending, onAdd }: GameCardProps) {
+export function GameCard({ game, inLibrary, disabled, pending, libraryUnavailable = false, onAdd }: GameCardProps) {
   const year = game.released?.slice(0, 4)
   const meta = [year, game.genres.slice(0, 2).map((genre) => genre.name).join(', ')]
     .filter(Boolean)
@@ -35,14 +37,18 @@ export function GameCard({ game, inLibrary, disabled, pending, onAdd }: GameCard
           Ocena RAWG: {game.rating == null ? '—' : game.rating.toFixed(1)}
           {game.metacritic == null ? '' : ` · Metacritic ${game.metacritic}`}
         </p>
-        <button
-          type="button"
-          className="mt-4 rounded-full border border-white/15 px-3 py-1.5 text-sm text-slate-100 hover:bg-white/10 disabled:cursor-default disabled:text-slate-500 disabled:hover:bg-transparent"
-          disabled={disabled || pending || inLibrary}
-          onClick={() => onAdd(game.id)}
-        >
-          {inLibrary ? 'W bibliotece' : pending ? 'Dodawanie…' : 'Dodaj do biblioteki'}
-        </button>
+        {libraryUnavailable ? (
+          <p className="mt-4 text-sm text-slate-500">Nie udało się sprawdzić biblioteki</p>
+        ) : (
+          <button
+            type="button"
+            className="mt-4 rounded-full border border-white/15 px-3 py-1.5 text-sm text-slate-100 hover:bg-white/10 disabled:cursor-default disabled:text-slate-500 disabled:hover:bg-transparent"
+            disabled={disabled || pending || inLibrary}
+            onClick={() => onAdd(game.id)}
+          >
+            {inLibrary ? 'W bibliotece' : pending ? 'Dodawanie…' : 'Dodaj do biblioteki'}
+          </button>
+        )}
       </div>
     </article>
   )

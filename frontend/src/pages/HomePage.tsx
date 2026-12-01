@@ -6,7 +6,6 @@ import { GameGridSkeleton } from '../components/Skeleton'
 import { useDebouncedCallback } from '../hooks/useDebouncedCallback'
 import { useGameFilters } from '../hooks/useGameFilters'
 import { useGames } from '../hooks/useGames'
-import { useHealth } from '../hooks/useHealth'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
 import { apiErrorMessage } from '../lib/api'
 
@@ -30,17 +29,8 @@ export function HomePage() {
     SEARCH_DEBOUNCE_MS,
   )
 
-  const health = useHealth()
-
   const games = useGames(filters)
 
-  const statusLabel = health.isPending
-    ? 'Sprawdzanie połączenia…'
-    : health.isError
-      ? 'Backend niedostępny'
-      : 'Backend działa'
-
-  const statusClass = health.isSuccess ? 'bg-emerald-400' : health.isError ? 'bg-rose-400' : 'bg-amber-300'
   const canGoBack = page > 1
   const canGoForward = games.data ? games.data.page * games.data.page_size < games.data.count : false
   const totalPages = games.data ? Math.max(1, Math.ceil(games.data.count / games.data.page_size)) : null
@@ -60,10 +50,6 @@ export function HomePage() {
         Szukaj tytułów, przeglądaj opisy i oceny, a potem oznaczaj je jako „Do zagrania”, „W trakcie” albo
         „Ukończone”.
       </p>
-      <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-sm text-slate-300">
-        <span className={`h-2 w-2 rounded-full ${statusClass}`} />
-        {statusLabel}
-      </div>
 
       <form
         className="mt-8 flex flex-col gap-3 sm:flex-row"
@@ -148,8 +134,9 @@ export function HomePage() {
                 game={game}
                 inLibrary={membership.ids.has(game.id)}
                 disabled={membership.library.isPending}
-                pending={membership.add.isPending && membership.add.variables === game.id}
-                onAdd={(rawgId) => membership.add.mutate(rawgId)}
+                pending={membership.add.isPending && membership.add.variables?.rawgId === game.id}
+                libraryUnavailable={membership.library.isError}
+                onAdd={(rawgId) => membership.add.mutate({ rawgId })}
               />
             ))}
           </div>
