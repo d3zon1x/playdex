@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { addToLibrary, fetchLibrary, removeFromLibrary, updateLibraryEntry } from '../lib/games'
-import type { LibraryStatus } from '../lib/types'
+import type { LibraryPatch } from '../lib/types'
 
 export function useLibraryMembership() {
   const queryClient = useQueryClient()
@@ -20,13 +20,7 @@ export function useLibraryMembership() {
   })
 
   const update = useMutation({
-    mutationFn: ({
-      id,
-      body,
-    }: {
-      id: string
-      body: { status?: LibraryStatus; user_rating?: number | null }
-    }) => updateLibraryEntry(id, body),
+    mutationFn: ({ id, body }: { id: string; body: LibraryPatch }) => updateLibraryEntry(id, body),
     onSuccess: refresh,
   })
 

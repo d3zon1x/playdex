@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Achievements } from '../components/Achievements'
 import { ErrorState } from '../components/ErrorState'
 import { NotFound } from '../components/NotFound'
 import { GameDetailSkeleton } from '../components/Skeleton'
 import { StarRating } from '../components/StarRating'
-import { useGame } from '../hooks/useGames'
+import { useAchievements, useGame } from '../hooks/useGames'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
+import { useProfileAge } from '../hooks/useProfileAge'
+import { minAge } from '../lib/age'
 import { apiErrorMessage, isNotFoundError } from '../lib/api'
 import { isLibraryStatus, libraryStatusLabels, libraryStatuses, type LibraryStatus } from '../lib/types'
 
@@ -20,11 +23,24 @@ export function GamePage() {
   const valid = Number.isInteger(rawgId) && rawgId > 0
   const membership = useLibraryMembership()
   const game = useGame(rawgId, valid)
-  // Hook przed wczesnym `return` niżej — inaczej złamiemy zasady hooków.
+  const { age } = useProfileAge()
+  // Hooki przed wczesnym `return` niżej — inaczej złamiemy zasady hooków.
   const [addStatus, setAddStatus] = useState<LibraryStatus>('backlog')
+  const ageLimit = game.data ? minAge(game.data.esrb_rating) : 0
+  const ageBlocked = game.isSuccess && age != null && ageLimit > age
+  const achievements = useAchievements(rawgId, valid && game.isSuccess && !ageBlocked)
 
   if (!valid || (game.isError && isNotFoundError(game.error))) {
     return <NotFound {...gameNotFound} />
+  }
+
+  if (ageBlocked) {
+    return (
+      <NotFound
+        title={`Gra dostępna od ${ageLimit} lat`}
+        message="Ta gra nie jest odpowiednia dla Twojego wieku."
+      />
+    )
   }
 
   const entry = membership.byGameId.get(rawgId)
@@ -60,7 +76,12 @@ export function GamePage() {
             </div>
           )}
           <div>
-            <h1 className="text-4xl font-semibold tracking-tight">{game.data.name}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-4xl font-semibold tracking-tight">{game.data.name}</h1>
+              {ageLimit > 0 && (
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-sm text-slate-100">{ageLimit}+</span>
+              )}
+            </div>
             <p className="mt-3 text-slate-300">
               {game.data.released ?? 'Data wydania nieznana'}
               {game.data.rating == null ? '' : ` · RAWG ${game.data.rating.toFixed(1)}`}
@@ -150,6 +171,22 @@ export function GamePage() {
             </p>
           </div>
         </div>
+      )}
+      {game.isSuccess && (
+        <Achievements
+          query={achievements}
+          earnedIds={entry?.earned_achievement_ids ?? []}
+          canToggle={entry != null}
+          saving={membership.update.isPending && membership.update.variables?.id === entry?.id}
+          onToggle={(achievementId) => {
+            if (!entry) return
+            const earned = entry.earned_achievement_ids ?? []
+            const next = earned.includes(achievementId)
+              ? earned.filter((id) => id !== achievementId)
+              : [...earned, achievementId]
+            membership.update.mutate({ id: entry.id, body: { earned_achievement_ids: next } })
+          }}
+        />
       )}
     </section>
   )

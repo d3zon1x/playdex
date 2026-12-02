@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { minAge } from '../lib/age'
 import type { GameSummary } from '../lib/types'
 
 type GameCardProps = {
@@ -16,18 +17,26 @@ export function GameCard({ game, inLibrary, disabled, pending, libraryUnavailabl
   const meta = [year, game.genres.slice(0, 2).map((genre) => genre.name).join(', ')]
     .filter(Boolean)
     .join(' · ')
+  const ageLabel = minAge(game.esrb_rating)
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-      <Link to={`/games/${game.id}`} className="block">
-        {game.background_image ? (
-          <img src={game.background_image} alt="" className="h-44 w-full object-cover" />
-        ) : (
-          <div className="flex h-44 items-center justify-center bg-slate-900 text-sm text-slate-500">
-            Brak okładki
-          </div>
+      <div className="relative">
+        <Link to={`/games/${game.id}`} className="block">
+          {game.background_image ? (
+            <img src={game.background_image} alt="" className="h-44 w-full object-cover" />
+          ) : (
+            <div className="flex h-44 items-center justify-center bg-slate-900 text-sm text-slate-500">
+              Brak okładki
+            </div>
+          )}
+        </Link>
+        {ageLabel > 0 && (
+          <span className="absolute right-3 top-3 rounded-full bg-slate-950/80 px-2 py-0.5 text-xs font-medium text-white">
+            {ageLabel}+
+          </span>
         )}
-      </Link>
+      </div>
       <div className="flex flex-1 flex-col p-4">
         <Link to={`/games/${game.id}`} className="font-medium hover:text-white">
           {game.name}

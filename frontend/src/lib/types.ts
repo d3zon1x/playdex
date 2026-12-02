@@ -54,11 +54,27 @@ export type GameList = {
 
 export type LibraryStatus = 'backlog' | 'playing' | 'completed'
 
+export type Achievement = {
+  id: number
+  name: string
+  description: string
+  image: string | null
+  percent: number | null
+}
+
 export type LibraryEntry = {
   id: string
   status: LibraryStatus
   user_rating: number | null
+  earned_achievement_ids: number[]
+  achievement_total: number | null
   game: GameSummary
+}
+
+export type LibraryPatch = {
+  status?: LibraryStatus
+  user_rating?: number | null
+  earned_achievement_ids?: number[]
 }
 
 export const libraryStatuses: LibraryStatus[] = ['backlog', 'playing', 'completed']

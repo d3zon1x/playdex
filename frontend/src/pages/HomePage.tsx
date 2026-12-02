@@ -6,7 +6,9 @@ import { GameGridSkeleton } from '../components/Skeleton'
 import { useDebouncedCallback } from '../hooks/useDebouncedCallback'
 import { useGameFilters } from '../hooks/useGameFilters'
 import { useGames } from '../hooks/useGames'
+import { useProfileAge } from '../hooks/useProfileAge'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
+import { isAllowed } from '../lib/age'
 import { apiErrorMessage } from '../lib/api'
 
 const SEARCH_DEBOUNCE_MS = 400
@@ -30,6 +32,10 @@ export function HomePage() {
   )
 
   const games = useGames(filters)
+  const { age } = useProfileAge()
+  const results = games.data?.results ?? []
+  const visible = results.filter((game) => isAllowed(game.esrb_rating, age))
+  const hidden = results.length - visible.length
 
   const canGoBack = page > 1
   const canGoForward = games.data ? games.data.page * games.data.page_size < games.data.count : false
@@ -89,6 +95,7 @@ export function HomePage() {
           </h2>
           {games.data && <span className="text-sm text-slate-400">{games.data.count.toLocaleString('pl-PL')} gier</span>}
         </div>
+        {hidden > 0 && <p className="mt-2 text-sm text-slate-400">Ukryto {hidden} gier ze względu na wiek.</p>}
         {games.isPending && games.isFetching && <GameGridSkeleton />}
         {games.isError && (
           <ErrorState
@@ -121,14 +128,14 @@ export function HomePage() {
             )}
           </p>
         )}
-        {games.data && games.data.results.length > 0 && (
+        {games.data && visible.length > 0 && (
           <div
             aria-busy={games.isPlaceholderData}
             className={`mt-4 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 ${
               games.isPlaceholderData ? 'opacity-50' : ''
             }`}
           >
-            {games.data.results.map((game) => (
+            {visible.map((game) => (
               <GameCard
                 key={game.id}
                 game={game}

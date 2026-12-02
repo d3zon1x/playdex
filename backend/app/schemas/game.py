@@ -43,6 +43,14 @@ class GameDetail(GameRead):
     description: str | None = None
 
 
+class AchievementRead(BaseModel):
+    id: int
+    name: str
+    description: str = ""
+    image: str | None = None
+    percent: float | None = None
+
+
 class GameSearchResult(BaseModel):
     count: int
     page: int

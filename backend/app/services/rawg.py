@@ -55,6 +55,21 @@ class RawgClient:
     def get_game(self, rawg_id: int) -> dict[str, Any]:
         return self._get(f"/games/{rawg_id}", {})
 
+    def get_achievements(self, rawg_id: int) -> dict[str, Any]:
+        results: list[dict[str, Any]] = []
+        count = 0
+        for page in range(1, 6):
+            payload = self._get(f"/games/{rawg_id}/achievements", {"page": page, "page_size": 40})
+            if page == 1:
+                raw_count = payload.get("count")
+                count = raw_count if isinstance(raw_count, int) else 0
+            batch = payload.get("results")
+            if isinstance(batch, list):
+                results.extend(row for row in batch if isinstance(row, dict))
+            if not payload.get("next") or (count and len(results) >= count):
+                break
+        return {"count": count or len(results), "results": results}
+
     def list_genres(self) -> list[dict[str, Any]]:
         return self._cached_results("/genres")
 
