@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
 import { NotFound } from '../components/NotFound'
@@ -6,6 +7,7 @@ import { StarRating } from '../components/StarRating'
 import { useGame } from '../hooks/useGames'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
 import { apiErrorMessage, isNotFoundError } from '../lib/api'
+import { isLibraryStatus, libraryStatusLabels, libraryStatuses, type LibraryStatus } from '../lib/types'
 
 const gameNotFound = {
   title: 'Nie znaleziono gry',
@@ -18,6 +20,8 @@ export function GamePage() {
   const valid = Number.isInteger(rawgId) && rawgId > 0
   const membership = useLibraryMembership()
   const game = useGame(rawgId, valid)
+  // Hook przed wczesnym `return` niżej — inaczej złamiemy zasady hooków.
+  const [addStatus, setAddStatus] = useState<LibraryStatus>('backlog')
 
   if (!valid || (game.isError && isNotFoundError(game.error))) {
     return <NotFound {...gameNotFound} />
@@ -25,7 +29,7 @@ export function GamePage() {
 
   const entry = membership.byGameId.get(rawgId)
   const inLibrary = entry != null
-  const pending = membership.add.isPending && membership.add.variables === rawgId
+  const pending = membership.add.isPending && membership.add.variables?.rawgId === rawgId
   const ratingPending = membership.update.isPending && membership.update.variables?.id === entry?.id
 
   return (
@@ -75,14 +79,52 @@ export function GamePage() {
                 {game.data.platforms.map((platform) => platform.name).join(', ')}
               </p>
             )}
-            <button
-              type="button"
-              className="mt-6 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:bg-slate-200 disabled:cursor-default disabled:bg-white/20 disabled:text-slate-300"
-              disabled={membership.library.isPending || inLibrary || pending}
-              onClick={() => membership.add.mutate(rawgId)}
-            >
-              {inLibrary ? 'W bibliotece' : pending ? 'Dodawanie…' : 'Dodaj do biblioteki'}
-            </button>
+            {membership.library.isError ? (
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+                <p className="text-slate-400">Nie udało się sprawdzić biblioteki.</p>
+                <button
+                  type="button"
+                  className="rounded-full border border-white/15 px-3 py-1.5 hover:bg-white/10 disabled:text-slate-500"
+                  disabled={membership.library.isFetching}
+                  onClick={() => void membership.library.refetch()}
+                >
+                  Spróbuj ponownie
+                </button>
+              </div>
+            ) : inLibrary ? (
+              <p className="mt-6 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm text-slate-200">
+                W bibliotece · {libraryStatusLabels[entry.status]}
+              </p>
+            ) : (
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <label htmlFor="add-status" className="sr-only">
+                  Status w bibliotece
+                </label>
+                <select
+                  id="add-status"
+                  className="rounded-full border border-white/15 bg-slate-900 px-3 py-2 text-sm text-slate-100 disabled:text-slate-500"
+                  value={addStatus}
+                  disabled={membership.library.isPending || pending}
+                  onChange={(event) => {
+                    if (isLibraryStatus(event.target.value)) setAddStatus(event.target.value)
+                  }}
+                >
+                  {libraryStatuses.map((value) => (
+                    <option key={value} value={value}>
+                      {libraryStatusLabels[value]}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:bg-slate-200 disabled:cursor-default disabled:bg-white/20 disabled:text-slate-300"
+                  disabled={membership.library.isPending || pending}
+                  onClick={() => membership.add.mutate({ rawgId, status: addStatus })}
+                >
+                  {pending ? 'Dodawanie…' : 'Dodaj do biblioteki'}
+                </button>
+              </div>
+            )}
             {membership.add.isError && (
               <p className="mt-3 text-sm text-rose-300">
                 {apiErrorMessage(membership.add.error, 'Nie udało się dodać gry do biblioteki.')}

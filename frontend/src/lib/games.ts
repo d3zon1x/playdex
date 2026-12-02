@@ -54,8 +54,8 @@ export async function fetchLibrary(status?: LibraryStatus) {
   return data
 }
 
-export async function addToLibrary(rawgId: number) {
-  const { data } = await api.post<LibraryEntry>('/api/library', { rawg_id: rawgId })
+export async function addToLibrary({ rawgId, status = 'backlog' }: { rawgId: number; status?: LibraryStatus }) {
+  const { data } = await api.post<LibraryEntry>('/api/library', { rawg_id: rawgId, status })
   return data
 }
 
