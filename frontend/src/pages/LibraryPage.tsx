@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
 import { LibraryListSkeleton } from '../components/Skeleton'
 import { StarRating } from '../components/StarRating'
+import { useAchievements } from '../hooks/useGames'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
 import { apiErrorMessage } from '../lib/api'
 import {
@@ -115,6 +116,7 @@ export function LibraryPage() {
                   key={entry.id}
                   className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 sm:flex-row"
                 >
+                  {entry.achievement_total == null && <LibraryAchievementSync rawgId={entry.game.id} />}
                   <Link to={`/games/${entry.game.id}`} className="shrink-0">
                     {entry.game.background_image ? (
                       <img
@@ -135,6 +137,7 @@ export function LibraryPage() {
                     <p className="mt-1 text-sm text-slate-400">
                       {libraryStatusLabels[entry.status]}
                       {entry.game.released ? ` · ${entry.game.released.slice(0, 4)}` : ''}
+                      {achievementProgress(entry)}
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                       <label className="text-sm text-slate-400" htmlFor={`status-${entry.id}`}>
@@ -185,6 +188,18 @@ export function LibraryPage() {
       </div>
     </section>
   )
+}
+
+function LibraryAchievementSync({ rawgId }: { rawgId: number }) {
+  useAchievements(rawgId, true)
+  return null
+}
+
+function achievementProgress(entry: LibraryEntry) {
+  if (entry.achievement_total == null) return ''
+  if (entry.achievement_total === 0) return ' · Brak osiągnięć'
+  const earned = entry.earned_achievement_ids?.length ?? 0
+  return ` · Osiągnięcia: ${earned} / ${entry.achievement_total}`
 }
 
 function averageRating(entries: LibraryEntry[]) {

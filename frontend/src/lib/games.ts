@@ -1,10 +1,12 @@
 import { api } from './api'
 import type {
   FilterOption,
+  Achievement,
   GameDetail,
   GameFilters,
   GameList,
   LibraryEntry,
+  LibraryPatch,
   LibraryStatus,
 } from './types'
 
@@ -47,6 +49,11 @@ export async function fetchGame(id: number) {
   return data
 }
 
+export async function fetchAchievements(id: number) {
+  const { data } = await api.get<Achievement[]>(`/api/games/${id}/achievements`)
+  return data
+}
+
 export async function fetchLibrary(status?: LibraryStatus) {
   const { data } = await api.get<LibraryEntry[]>('/api/library', {
     params: status ? { status } : undefined,
@@ -59,10 +66,7 @@ export async function addToLibrary({ rawgId, status = 'backlog' }: { rawgId: num
   return data
 }
 
-export async function updateLibraryEntry(
-  id: string,
-  body: { status?: LibraryStatus; user_rating?: number | null },
-) {
+export async function updateLibraryEntry(id: string, body: LibraryPatch) {
   const { data } = await api.patch<LibraryEntry>(`/api/library/${id}`, body)
   return data
 }

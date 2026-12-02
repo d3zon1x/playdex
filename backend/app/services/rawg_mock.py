@@ -108,6 +108,25 @@ class MockRawgClient:
             raise RawgRequestError(404)
         return {**_to_rawg(game), "description_raw": game["description"]}
 
+    def get_achievements(self, rawg_id: int) -> dict[str, Any]:
+        game = next((game for game in self._games if game["id"] == rawg_id), None)
+        if game is None:
+            raise RawgRequestError(404)
+        # A few titles have no achievements, so the empty state can be checked offline.
+        if rawg_id % 7 == 0:
+            return {"count": 0, "next": None, "results": []}
+        results = [
+            {
+                "id": rawg_id * 10 + index,
+                "name": f"Milestone {index}",
+                "description": f"Reach milestone {index} in {game['name']}.",
+                "image": None,
+                "percent": str(15 * index),
+            }
+            for index in range(1, 5)
+        ]
+        return {"count": len(results), "next": None, "results": results}
+
     def list_genres(self) -> list[dict[str, Any]]:
         used = {genre for game in self._games for genre in game["genres"]}
         return [{"id": gid, "name": GENRES[gid][0], "slug": GENRES[gid][1]} for gid in sorted(used)]

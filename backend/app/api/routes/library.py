@@ -56,6 +56,7 @@ def add_to_library(body: LibraryCreate, db: MongoDb) -> LibraryRead:
         "game_id": body.rawg_id,
         "status": body.status.value,
         "user_rating": None,
+        "earned_achievement_ids": [],
         "created_at": now,
         "updated_at": now,
     }
@@ -76,6 +77,8 @@ def update_library_entry(entry_id: str, body: LibraryUpdate, db: MongoDb) -> Lib
         updates["status"] = changes["status"].value
     if "user_rating" in changes:
         updates["user_rating"] = changes["user_rating"]
+    if "earned_achievement_ids" in changes:
+        updates["earned_achievement_ids"] = changes["earned_achievement_ids"]
     db.library.update_one({"_id": entry["_id"]}, {"$set": updates})
     entry.update(updates)
     game = db.games.find_one({"_id": entry["game_id"]})
@@ -107,8 +110,22 @@ def _to_read(entry: dict, game: dict) -> LibraryRead:
         id=str(entry["_id"]),
         status=entry["status"],
         user_rating=_normalize_rating(entry.get("user_rating")),
+        earned_achievement_ids=_achievement_ids(entry.get("earned_achievement_ids")),
+        achievement_total=_achievement_total(entry.get("achievement_total")),
         game=GameRead.model_validate(public_game(game)),
     )
+
+
+def _achievement_ids(value: object) -> list[int]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, int) and not isinstance(item, bool) and item > 0]
+
+
+def _achievement_total(value: object) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        return None
+    return value
 
 
 def _normalize_rating(value: object) -> int | None:

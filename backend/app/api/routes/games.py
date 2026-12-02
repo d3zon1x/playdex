@@ -3,7 +3,7 @@ import re
 from fastapi import APIRouter, HTTPException, Query
 
 from app.api.deps import MongoDb
-from app.schemas.game import FilterOption, GameDetail, GameSearchResult
+from app.schemas.game import AchievementRead, FilterOption, GameDetail, GameSearchResult
 from app.services.catalog import detail_from_document, summary_from_rawg, tags_from_rawg, upsert_game
 from app.services.rawg import RawgNotConfiguredError, RawgRequestError, raise_for_rawg, rawg_client
 
@@ -112,6 +112,66 @@ def get_game(rawg_id: int, db: MongoDb) -> GameDetail:
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(status_code=502, detail="Nie udało się pobrać danych z RAWG") from exc
     return detail_from_document(document)
+
+
+@router.get("/games/{rawg_id}/achievements", response_model=list[AchievementRead])
+def list_achievements(rawg_id: int, db: MongoDb) -> list[AchievementRead]:
+    """Achievements for a game. The total is stored on library entries so the list can show progress."""
+    try:
+        payload = rawg_client.get_achievements(rawg_id)
+    except (RawgNotConfiguredError, RawgRequestError) as exc:
+        raise_for_rawg(exc)
+
+    items = _achievements(payload.get("results"))
+    db.library.update_many({"game_id": rawg_id}, {"$set": {"achievement_total": len(items)}})
+    return items
+
+
+def _achievements(rows: object) -> list[AchievementRead]:
+    if not isinstance(rows, list):
+        return []
+    items: list[AchievementRead] = []
+    seen: set[int] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        row_id = row.get("id")
+        name = row.get("name")
+        if (
+            isinstance(row_id, bool)
+            or not isinstance(row_id, int)
+            or row_id < 1
+            or row_id in seen
+            or not isinstance(name, str)
+            or not name.strip()
+        ):
+            continue
+        seen.add(row_id)
+        description = row.get("description")
+        image = row.get("image")
+        items.append(
+            AchievementRead(
+                id=row_id,
+                name=name.strip(),
+                description=description.strip() if isinstance(description, str) else "",
+                image=image.strip() if isinstance(image, str) and image.strip() else None,
+                percent=_percent(row.get("percent")),
+            )
+        )
+    return items
+
+
+def _percent(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            return None
+    return None
 
 
 def _id_list(value: str | None, name: str) -> str | None:
