@@ -33,6 +33,8 @@ class GameRead(BaseModel):
     ratings_count: int = 0
     metacritic: int | None = None
     esrb_rating: str | None = None
+    # Minimum player age derived from ESRB (app/services/age.py); 0 = no limit.
+    min_age: int = 0
     genres: list[GenreRead] = Field(default_factory=list)
     platforms: list[PlatformRead] = Field(default_factory=list)
 
@@ -52,7 +54,10 @@ class AchievementRead(BaseModel):
 
 
 class GameSearchResult(BaseModel):
-    count: int
+    # Total matches on RAWG; None when filtering by age, because the total of allowed games is unknown.
+    count: int | None
     page: int
     page_size: int
     results: list[GameRead]
+    # Only with max_age: where the next portion starts (opaque for the client); None = nothing more.
+    next_cursor: str | None = None
