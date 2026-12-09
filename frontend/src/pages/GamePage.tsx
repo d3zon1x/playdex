@@ -37,7 +37,11 @@ export function GamePage() {
     return (
       <NotFound
         title={`Gra dostępna od ${ageLimit} lat`}
-        message="Ta gra nie jest odpowiednia dla Twojego wieku."
+        message={
+          game.data?.esrb_rating
+            ? 'Ta gra nie jest odpowiednia dla Twojego wieku.'
+            : 'Ta gra nie ma klasyfikacji wiekowej ESRB, więc pokazujemy ją tylko dorosłym.'
+        }
       />
     )
   }
@@ -86,9 +90,11 @@ export function GamePage() {
               {game.data.rating == null ? '' : ` · RAWG ${game.data.rating.toFixed(1)}`}
               {game.data.metacritic == null ? '' : ` · Metacritic ${game.data.metacritic}`}
             </p>
-            {game.data.esrb_rating && (
-              <p className="mt-2 text-sm text-slate-400">Klasyfikacja wiekowa ESRB: {game.data.esrb_rating}</p>
-            )}
+            <p className="mt-2 text-sm text-slate-400">
+              {game.data.esrb_rating
+                ? `Klasyfikacja wiekowa ESRB: ${game.data.esrb_rating}`
+                : 'Brak klasyfikacji wiekowej ESRB — gra dostępna tylko dla dorosłych.'}
+            </p>
             {game.data.genres.length > 0 && (
               <p className="mt-4 text-sm text-slate-300">
                 {game.data.genres.map((genre) => genre.name).join(', ')}

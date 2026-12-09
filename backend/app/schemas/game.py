@@ -33,7 +33,7 @@ class GameRead(BaseModel):
     ratings_count: int = 0
     metacritic: int | None = None
     esrb_rating: str | None = None
-    # Minimum player age derived from ESRB (app/services/age.py); 0 = no limit.
+    # Minimum player age derived from ESRB (app/services/age.py); 0 = no limit, no rating = 18.
     min_age: int = 0
     genres: list[GenreRead] = Field(default_factory=list)
     platforms: list[PlatformRead] = Field(default_factory=list)
