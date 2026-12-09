@@ -37,8 +37,15 @@ def read_all(fetch_page, is_allowed, page_size: int) -> list:
 def test_min_age_mapping():
     assert min_age("Mature") == 17
     assert min_age("Everyone 10+") == 10
-    assert min_age(None) == 0
-    assert min_age("Rating Pending") == 0
+    assert min_age("Everyone") == 0
+    assert min_age("Adults Only") == 18
+
+
+def test_unrated_games_are_adults_only():
+    assert min_age(None) == 18
+    assert min_age("") == 18
+    assert min_age("Rating Pending") == 18
+    assert min_age("Something New") == 18
 
 
 def test_cursor_round_trip_and_rejects_garbage():

@@ -31,7 +31,7 @@ Każda funkcja jest opisana w osobnym Issue według wzoru *Co robi użytkownik /
 
 ### Decyzje dotyczące zakresu
 
-- **Wiek / PEGI:** RAWG zwraca tylko klasyfikację ESRB (bez PEGI). Mapujemy ESRB na minimalny wiek (E → 0, E10+ → 10, T → 13, M → 17, AO → 18) i porównujemy z wiekiem z profilu użytkownika. Nie przechodzimy na IGDB.
+- **Wiek / PEGI:** RAWG zwraca tylko klasyfikację ESRB (bez PEGI). Mapujemy ESRB na minimalny wiek (E → 0, E10+ → 10, T → 13, M → 17, AO → 18) i porównujemy z wiekiem z profilu użytkownika. **Gry bez klasyfikacji ESRB traktujemy jak 18+** — RAWG nie ma innych danych o wieku (ani PEGI, ani wieku w opisach), a wśród popularnych gier bez oceny są np. Counter-Strike, PUBG i Hotline Miami. Nie przechodzimy na IGDB.
 - **Panel administratora:** katalog pochodzi z RAWG, więc administrator nie dodaje ani nie edytuje gier. Zamiast tego wybiera gry wyróżnione na stronie głównej.
 - **Konta użytkowników:** osobna funkcja — biblioteka, oceny i filtr wieku po jej wdrożeniu będą przypisane do zalogowanego użytkownika.
 - **Osiągnięcia:** opcjonalne, na koniec projektu (dane RAWG bywają niepełne).
