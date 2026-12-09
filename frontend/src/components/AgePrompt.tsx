@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useProfileAge } from '../hooks/useProfileAge'
-import { ageFrom } from '../lib/age'
+import { isValidBirthDate, localToday, MIN_BIRTH_DATE } from '../lib/age'
 
 /**
  * Asks for the visitor's birth date once, on their first visit. The answer (or a skip) is kept in
@@ -11,7 +11,7 @@ export function AgePrompt() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [value, setValue] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => localToday())
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -24,8 +24,8 @@ export function AgePrompt() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (ageFrom(value) == null) {
-      setError('Podaj prawidłową datę urodzenia.')
+    if (!isValidBirthDate(value)) {
+      setError('Podaj prawidłową datę urodzenia — od 1900 roku do dziś.')
       return
     }
     setBirthDate(value)
@@ -58,6 +58,7 @@ export function AgePrompt() {
           type="date"
           required
           autoFocus
+          min={MIN_BIRTH_DATE}
           max={today}
           value={value}
           onChange={(event) => {
