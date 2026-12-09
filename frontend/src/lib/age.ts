@@ -1,16 +1,5 @@
-const esrbMinAge: Record<string, number> = {
-  Everyone: 0,
-  'Everyone 10+': 10,
-  Teen: 13,
-  Mature: 17,
-  'Adults Only': 18,
-}
-
-/** Minimum age for an ESRB label. Missing or unknown ratings are not restricted. */
-export function minAge(esrb: string | null) {
-  if (!esrb) return 0
-  return esrbMinAge[esrb] ?? 0
-}
+// The ESRB -> minimum age mapping lives on the backend (backend/app/services/age.py) and comes
+// with every game as `min_age`, so there is a single copy of it.
 
 /** Age in full years, or null when the date is missing or not a real calendar day. */
 export function ageFrom(birthDate: string) {
@@ -29,7 +18,3 @@ export function ageFrom(birthDate: string) {
   return age
 }
 
-/** No birth date means no limit, so an adult who skipped the field still sees every game. */
-export function isAllowed(esrb: string | null, age: number | null) {
-  return age == null || minAge(esrb) <= age
-}

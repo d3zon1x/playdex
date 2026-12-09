@@ -1,4 +1,6 @@
+import threading
 import time
+from collections import OrderedDict
 from typing import Any, NoReturn
 
 import httpx
@@ -8,6 +10,10 @@ from app.core.config import settings
 
 # Gatunki i platformy zmieniają się rzadko, więc trzymamy je w pamięci.
 _REFERENCE_TTL_SECONDS = 24 * 60 * 60
+# Search pages are cached briefly: the age filter (app/services/age_filter.py) reads several RAWG
+# pages per request and "Załaduj więcej" would otherwise fetch them again, burning the API quota.
+_SEARCH_TTL_SECONDS = 10 * 60
+_SEARCH_CACHE_SIZE = 256
 
 
 class RawgNotConfiguredError(Exception):
@@ -24,6 +30,8 @@ class RawgClient:
     def __init__(self) -> None:
         self._client = httpx.Client(timeout=20.0)
         self._cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
+        self._search_cache: OrderedDict[tuple, tuple[float, dict[str, Any]]] = OrderedDict()
+        self._search_lock = threading.Lock()  # FastAPI runs sync endpoints in a thread pool
 
     def search_games(
         self,
@@ -50,7 +58,23 @@ class RawgClient:
             params["dates"] = dates
         if ordering:
             params["ordering"] = ordering
-        return self._get("/games", params)
+        return self._cached_search(params)
+
+    def _cached_search(self, params: dict[str, str | int]) -> dict[str, Any]:
+        key = tuple(sorted(params.items()))
+        now = time.monotonic()
+        with self._search_lock:
+            hit = self._search_cache.get(key)
+            if hit and now - hit[0] < _SEARCH_TTL_SECONDS:
+                self._search_cache.move_to_end(key)
+                return hit[1]
+        payload = self._get("/games", params)  # outside the lock: a slow RAWG call must not block others
+        with self._search_lock:
+            self._search_cache[key] = (now, payload)
+            self._search_cache.move_to_end(key)
+            while len(self._search_cache) > _SEARCH_CACHE_SIZE:
+                self._search_cache.popitem(last=False)
+        return payload
 
     def get_game(self, rawg_id: int) -> dict[str, Any]:
         return self._get(f"/games/{rawg_id}", {})

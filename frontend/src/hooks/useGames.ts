@@ -1,12 +1,35 @@
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
-import { fetchAchievements, fetchGame, fetchGenres, fetchPlatforms, searchGames } from '../lib/games'
+import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  fetchAchievements,
+  fetchGame,
+  fetchGenres,
+  fetchPlatforms,
+  searchGames,
+  searchGamesForAge,
+} from '../lib/games'
 import type { GameFilters } from '../lib/types'
 
-export function useGames(filters: GameFilters) {
+export function useGames(filters: GameFilters, enabled = true) {
   return useQuery({
     queryKey: ['games', filters],
     queryFn: () => searchGames(filters),
     placeholderData: keepPreviousData,
+    enabled,
+    retry: false,
+  })
+}
+
+/** Catalog limited to games allowed for `maxAge`, loaded in portions („Załaduj więcej”). */
+export function useGamesForAge(filters: GameFilters, maxAge: number | null) {
+  // The page number does not apply here, so it is left out of the key.
+  const { page: _page, ...withoutPage } = filters
+  return useInfiniteQuery({
+    queryKey: ['games', 'age', withoutPage, maxAge],
+    queryFn: ({ pageParam }) => searchGamesForAge(filters, maxAge ?? 0, pageParam),
+    initialPageParam: null as string | null,
+    getNextPageParam: (last) => last.next_cursor ?? undefined,
+    placeholderData: keepPreviousData,
+    enabled: maxAge != null,
     retry: false,
   })
 }

@@ -3,6 +3,7 @@ from datetime import date
 from pymongo.database import Database
 
 from app.schemas.game import GameDetail, GameRead
+from app.services.age import min_age
 
 
 def parse_released(value: object) -> date | None:
@@ -63,6 +64,7 @@ def public_game(document: dict) -> dict:
         "ratings_count": document.get("ratings_count") or 0,
         "metacritic": document.get("metacritic"),
         "esrb_rating": document.get("esrb_rating"),
+        "min_age": min_age(document.get("esrb_rating")),
         "genres": document.get("genres") or [],
         "platforms": document.get("platforms") or [],
         "description": document.get("description"),

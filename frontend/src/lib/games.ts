@@ -13,16 +13,30 @@ import type {
 export const GAMES_PAGE_SIZE = 12
 
 export async function searchGames(filters: GameFilters) {
-  const params: Record<string, string | number> = { page: filters.page, page_size: GAMES_PAGE_SIZE }
+  const params = { ...catalogParams(filters), page: filters.page }
+  const { data } = await api.get<GameList>('/api/games', { params })
+  return data
+}
+
+/**
+ * Only games allowed for `maxAge`, filtered on the backend (RAWG itself cannot filter by ESRB).
+ * Paginated with a cursor instead of page numbers, because the total of allowed games is unknown.
+ */
+export async function searchGamesForAge(filters: GameFilters, maxAge: number, cursor: string | null) {
+  const params = { ...catalogParams(filters), max_age: maxAge, ...(cursor ? { cursor } : {}) }
+  const { data } = await api.get<GameList>('/api/games', { params })
+  return data
+}
+
+function catalogParams(filters: GameFilters) {
+  const params: Record<string, string | number> = { page_size: GAMES_PAGE_SIZE }
   if (filters.search) params.search = filters.search
   if (filters.genre != null) params.genres = filters.genre
   if (filters.platform != null) params.parent_platforms = filters.platform
   if (filters.ordering) params.ordering = filters.ordering
   const dates = releaseWindow(filters.yearFrom, filters.yearTo)
   if (dates) params.dates = dates
-
-  const { data } = await api.get<GameList>('/api/games', { params })
-  return data
+  return params
 }
 
 export async function fetchGenres() {

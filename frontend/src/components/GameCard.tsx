@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { minAge } from '../lib/age'
 import type { GameSummary } from '../lib/types'
 
 type GameCardProps = {
@@ -17,7 +16,7 @@ export function GameCard({ game, inLibrary, disabled, pending, libraryUnavailabl
   const meta = [year, game.genres.slice(0, 2).map((genre) => genre.name).join(', ')]
     .filter(Boolean)
     .join(' · ')
-  const ageLabel = minAge(game.esrb_rating)
+  const ageLabel = game.min_age
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5">

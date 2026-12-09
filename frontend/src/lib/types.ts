@@ -37,6 +37,8 @@ export type GameSummary = {
   ratings_count: number
   metacritic: number | null
   esrb_rating: string | null
+  /** Minimum player age derived from ESRB on the backend; 0 = no limit. */
+  min_age: number
   genres: Genre[]
   platforms: Platform[]
 }
@@ -46,10 +48,13 @@ export type GameDetail = GameSummary & {
 }
 
 export type GameList = {
-  count: number
+  /** Total on RAWG; null in the age-filtered mode, where the total is unknown. */
+  count: number | null
   page: number
   page_size: number
   results: GameSummary[]
+  /** Age-filtered mode only: pass back as `cursor` to get the next portion; null = no more games. */
+  next_cursor: string | null
 }
 
 export type LibraryStatus = 'backlog' | 'playing' | 'completed'

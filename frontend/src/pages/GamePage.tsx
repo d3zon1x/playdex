@@ -8,7 +8,6 @@ import { StarRating } from '../components/StarRating'
 import { useAchievements, useGame } from '../hooks/useGames'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
 import { useProfileAge } from '../hooks/useProfileAge'
-import { minAge } from '../lib/age'
 import { apiErrorMessage, isNotFoundError } from '../lib/api'
 import { isLibraryStatus, libraryStatusLabels, libraryStatuses, type LibraryStatus } from '../lib/types'
 
@@ -26,7 +25,7 @@ export function GamePage() {
   const { age } = useProfileAge()
   // Hooki przed wczesnym `return` niżej — inaczej złamiemy zasady hooków.
   const [addStatus, setAddStatus] = useState<LibraryStatus>('backlog')
-  const ageLimit = game.data ? minAge(game.data.esrb_rating) : 0
+  const ageLimit = game.data?.min_age ?? 0
   const ageBlocked = game.isSuccess && age != null && ageLimit > age
   const achievements = useAchievements(rawgId, valid && game.isSuccess && !ageBlocked)
 

@@ -22,7 +22,7 @@ COMPOSE   = docker compose $(if $(wildcard $(ENV_FILE)),--env-file $(ENV_FILE))
 .PHONY: help env install install-backend install-frontend \
         up down restart logs ps build rebuild \
         dev db backend frontend \
-        lint typecheck build-frontend clean nuke
+        lint typecheck build-frontend test-backend clean nuke
 
 help: ## Pokaż dostępne komendy
 	@echo "Playdex — dostępne komendy:"
@@ -105,6 +105,9 @@ frontend: install-frontend ## Uruchom frontend lokalnie (Vite)
 	cd frontend && npm run dev
 
 # ---------------------------------------------------------------- jakość
+
+test-backend: ## Testy backendu (pytest, w kontenerze — najpierw make up)
+	$(COMPOSE) exec backend sh -c "pip install -q -r requirements-dev.txt && python -m pytest -q"
 
 lint: install-frontend ## Lint frontendu (oxlint)
 	cd frontend && npm run lint
