@@ -12,20 +12,48 @@ export function minAge(esrb: string | null) {
   return esrbMinAge[esrb] ?? 0
 }
 
-/** Age in full years, or null when the date is missing or not a real calendar day. */
-export function ageFrom(birthDate: string) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthDate)
+/** Earliest birth date the profile accepts. */
+export const MIN_BIRTH_DATE = '1900-01-01'
+
+function pad(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+/**
+ * Today's calendar date (YYYY-MM-DD) in the user's time zone. `toISOString()` would give the UTC
+ * date, which in Poland is still "yesterday" between midnight and 1:00 (2:00 in summer).
+ */
+export function localToday(now = new Date()) {
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}
+
+/** A real calendar day written as YYYY-MM-DD, or null. */
+function parseDate(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (!match) return null
   const year = Number(match[1])
   const month = Number(match[2])
   const day = Number(match[3])
-  const birth = new Date(year, month - 1, day)
-  if (birth.getFullYear() !== year || birth.getMonth() !== month - 1 || birth.getDate() !== day) return null
+  const date = new Date(year, month - 1, day)
+  date.setFullYear(year) // years 0-99 would otherwise mean 1900-1999
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null
+  return { year, month, day }
+}
 
-  const today = new Date()
-  let age = today.getFullYear() - year
-  if (today < new Date(today.getFullYear(), month - 1, day)) age -= 1
-  if (age < 0 || age > 120) return null
+/** True for a real date between MIN_BIRTH_DATE and today (in the user's time zone). */
+export function isValidBirthDate(value: string, now = new Date()) {
+  return parseDate(value) != null && value >= MIN_BIRTH_DATE && value <= localToday(now)
+}
+
+/** Age in full years, or null when the date is not a valid birth date (see isValidBirthDate). */
+export function ageFrom(birthDate: string, now = new Date()) {
+  const birth = parseDate(birthDate)
+  if (!birth || !isValidBirthDate(birthDate, now)) return null
+
+  let age = now.getFullYear() - birth.year
+  const hadBirthday =
+    now.getMonth() + 1 > birth.month || (now.getMonth() + 1 === birth.month && now.getDate() >= birth.day)
+  if (!hadBirthday) age -= 1
   return age
 }
 
