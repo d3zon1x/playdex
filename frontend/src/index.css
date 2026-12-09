@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens of the new Playdex look („Bento”, see the Redesign issue).
+ * Used by /stats for now; the other pages move to them in the redesign.
+ * Tailwind turns them into classes: bg-pd-surface, text-pd-muted, font-display, rounded-tile…
+ */
+@theme {
+  --color-pd-bg: #0d0d12;
+  --color-pd-surface: #16161d;
+  --color-pd-raised: #20202a;
+  --color-pd-line: #34343f;
+  --color-pd-line-strong: #4a4a55;
+  --color-pd-text: #f2f2f5;
+  --color-pd-muted: #9a9aa4;
+  --color-pd-accent: #c6f432;
+  --color-pd-accent-2: #a99bff;
+  --color-pd-on-accent: #0d0d12;
+
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-numeric: "Geist Mono", ui-monospace, monospace;
+
+  --radius-tile: 28px;
+  --radius-chip: 16px;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
