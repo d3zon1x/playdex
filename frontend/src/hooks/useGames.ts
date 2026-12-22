@@ -20,7 +20,7 @@ export function useGames(filters: GameFilters, enabled = true) {
 }
 
 /** Catalog limited to games allowed for `maxAge`, loaded in portions („Załaduj więcej”). */
-export function useGamesForAge(filters: GameFilters, maxAge: number | null) {
+export function useGamesForAge(filters: GameFilters, maxAge: number | null, enabled = true) {
   // The page number does not apply here, so it is left out of the key.
   const { page: _page, ...withoutPage } = filters
   return useInfiniteQuery({
@@ -29,7 +29,7 @@ export function useGamesForAge(filters: GameFilters, maxAge: number | null) {
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.next_cursor ?? undefined,
     placeholderData: keepPreviousData,
-    enabled: maxAge != null,
+    enabled: enabled && maxAge != null,
     retry: false,
   })
 }

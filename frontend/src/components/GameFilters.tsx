@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { gameOrderings } from '../hooks/useGameFilters'
 import { useGenres, usePlatforms } from '../hooks/useGames'
+import { yearRangeError } from '../lib/filters'
 import type { FilterOption, GameFilters as Filters, GameOrdering } from '../lib/types'
 
 type GameFiltersProps = {
@@ -16,6 +17,8 @@ const years = Array.from({ length: currentYear + 1 - 1980 + 1 }, (_, index) => c
 export function GameFilters({ filters, activeCount, onChange, onClear }: GameFiltersProps) {
   const genres = useGenres()
   const platforms = usePlatforms()
+  const rangeError = yearRangeError(filters.yearFrom, filters.yearTo)
+  const yearClass = rangeError ? `${selectClass} border-rose-400/70` : selectClass
 
   return (
     <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -40,8 +43,10 @@ export function GameFilters({ filters, activeCount, onChange, onClear }: GameFil
       <Field id="filter-year-from" label="Rok od">
         <select
           id="filter-year-from"
-          className={selectClass}
+          className={yearClass}
           value={filters.yearFrom ?? ''}
+          aria-invalid={rangeError ? true : undefined}
+          aria-describedby={rangeError ? 'filter-year-error' : undefined}
           onChange={(event) => onChange({ yearFrom: toNumber(event.target.value) })}
         >
           <option value="">Dowolny</option>
@@ -55,8 +60,10 @@ export function GameFilters({ filters, activeCount, onChange, onClear }: GameFil
       <Field id="filter-year-to" label="Rok do">
         <select
           id="filter-year-to"
-          className={selectClass}
+          className={yearClass}
           value={filters.yearTo ?? ''}
+          aria-invalid={rangeError ? true : undefined}
+          aria-describedby={rangeError ? 'filter-year-error' : undefined}
           onChange={(event) => onChange({ yearTo: toNumber(event.target.value) })}
         >
           <option value="">Dowolny</option>
@@ -81,6 +88,11 @@ export function GameFilters({ filters, activeCount, onChange, onClear }: GameFil
           ))}
         </select>
       </Field>
+      {rangeError && (
+        <p id="filter-year-error" role="alert" className="m-0 text-sm text-rose-300 sm:col-span-2 lg:col-span-5">
+          {rangeError} Zmień zakres lat, aby zobaczyć gry.
+        </p>
+      )}
       {activeCount > 0 && (
         <div className="sm:col-span-2 lg:col-span-5">
           <button type="button" onClick={onClear} className="text-sm text-slate-400 underline hover:text-slate-200">

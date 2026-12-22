@@ -52,9 +52,9 @@ export async function fetchPlatforms() {
 /** RAWG wants `YYYY-MM-DD,YYYY-MM-DD`; an open end becomes a wide bound. */
 function releaseWindow(from: number | null, to: number | null) {
   if (from == null && to == null) return null
-  let start = from ?? 1970
-  let end = to ?? new Date().getFullYear() + 5
-  if (start > end) [start, end] = [end, start]
+  // An inverted range never gets here: the catalog does not query while yearRangeError() reports it.
+  const start = from ?? 1970
+  const end = to ?? new Date().getFullYear() + 5
   return `${start}-01-01,${end}-12-31`
 }
 
