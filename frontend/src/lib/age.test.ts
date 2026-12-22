@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ageFrom, isAllowed, isValidBirthDate, localToday, minAge } from './age'
+import { ageFrom, isValidBirthDate, localToday } from './age'
 
 // Tests run in Europe/Warsaw (see `test.env` in vite.config.ts).
 
@@ -100,20 +100,4 @@ describe('ageFrom', () => {
   })
 })
 
-describe('minAge and isAllowed', () => {
-  it('maps ESRB labels to a minimum age', () => {
-    expect(minAge('Everyone')).toBe(0)
-    expect(minAge('Everyone 10+')).toBe(10)
-    expect(minAge('Teen')).toBe(13)
-    expect(minAge('Mature')).toBe(17)
-    expect(minAge('Adults Only')).toBe(18)
-    expect(minAge(null)).toBe(0)
-    expect(minAge('Rating Pending')).toBe(0)
-  })
-
-  it('hides games above the age and shows everything without an age', () => {
-    expect(isAllowed('Mature', 10)).toBe(false)
-    expect(isAllowed('Mature', 17)).toBe(true)
-    expect(isAllowed('Mature', null)).toBe(true)
-  })
-})
+// The ESRB -> minimum age mapping lives on the backend: backend/tests/test_age_filter.py.
