@@ -8,11 +8,11 @@ from app.schemas.game import AchievementRead, FilterOption, GameDetail, GameRead
 from app.services.age_filter import START, UPSTREAM_PAGE_SIZE, Cursor, UpstreamPage, collect_allowed
 from app.services.catalog import detail_from_document, summary_from_rawg, tags_from_rawg, upsert_game
 from app.services.rawg import RawgNotConfiguredError, RawgRequestError, raise_for_rawg, rawg_client
+from app.services.release_window import check_release_window
 
 router = APIRouter(tags=["games"])
 
 _ID_LIST = re.compile(r"^\d+(,\d+)*$")
-_DATES = re.compile(r"^\d{4}-\d{2}-\d{2},\d{4}-\d{2}-\d{2}$")
 _ORDERING = {
     "name",
     "-name",
@@ -53,8 +53,11 @@ def list_games(
     genre_ids = _id_list(genres, "genres")
     platform_ids = _id_list(platforms, "platforms")
     parent_platform_ids = _id_list(parent_platforms, "parent_platforms")
-    if dates and not _DATES.fullmatch(dates):
-        raise HTTPException(status_code=422, detail="Parametr dates musi mieć format YYYY-MM-DD,YYYY-MM-DD")
+    if dates:
+        try:
+            check_release_window(dates)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
     if ordering and ordering not in _ORDERING:
         raise HTTPException(status_code=422, detail="Nieobsługiwane sortowanie")
 
