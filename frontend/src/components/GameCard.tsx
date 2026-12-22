@@ -31,7 +31,10 @@ export function GameCard({ game, inLibrary, disabled, pending, libraryUnavailabl
           )}
         </Link>
         {ageLabel > 0 && (
-          <span className="absolute right-3 top-3 rounded-full bg-slate-950/80 px-2 py-0.5 text-xs font-medium text-white">
+          <span
+            title={game.esrb_rating ? `ESRB: ${game.esrb_rating}` : 'Brak klasyfikacji ESRB — tylko dla dorosłych'}
+            className="absolute right-3 top-3 rounded-full bg-slate-950/80 px-2 py-0.5 text-xs font-medium text-white"
+          >
             {ageLabel}+
           </span>
         )}
