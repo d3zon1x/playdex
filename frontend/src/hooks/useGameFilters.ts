@@ -3,17 +3,17 @@ import { useSearchParams } from 'react-router-dom'
 import type { GameFilters, GameOrdering } from '../lib/types'
 
 export const gameOrderings: { value: GameOrdering; label: string }[] = [
-  { value: '', label: 'Trafność' },
-  { value: '-added', label: 'Popularność' },
-  { value: '-rating', label: 'Ocena RAWG' },
+  { value: '', label: 'Relevance' },
+  { value: '-added', label: 'Popularity' },
+  { value: '-rating', label: 'RAWG rating' },
   { value: '-metacritic', label: 'Metacritic' },
-  { value: '-released', label: 'Najnowsze' },
-  { value: 'name', label: 'Nazwa A–Z' },
+  { value: '-released', label: 'Newest' },
+  { value: 'name', label: 'Name A–Z' },
 ]
 
 const filterKeys = ['genre', 'platform', 'yearFrom', 'yearTo'] as const satisfies (keyof GameFilters)[]
 
-// Nazwy parametrów w URL: ?search=&genre=&platform=&from=&to=&sort=&page=
+// URL parameter names: ?search=&genre=&platform=&from=&to=&sort=&page=
 const urlKeys: Record<keyof GameFilters, string> = {
   search: 'search',
   genre: 'genre',

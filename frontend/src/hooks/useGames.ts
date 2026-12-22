@@ -19,7 +19,7 @@ export function useGames(filters: GameFilters, enabled = true) {
   })
 }
 
-/** Catalog limited to games allowed for `maxAge`, loaded in portions („Załaduj więcej”). */
+/** Catalog limited to games allowed for `maxAge`, loaded in portions (“Load more”). */
 export function useGamesForAge(filters: GameFilters, maxAge: number | null, enabled = true) {
   // The page number does not apply here, so it is left out of the key.
   const { page: _page, ...withoutPage } = filters
@@ -58,7 +58,7 @@ export function useAchievements(rawgId: number, enabled: boolean) {
   })
 }
 
-// Gatunki i platformy prawie się nie zmieniają — nie odpytujemy ich ponownie w trakcie sesji.
+// Genres and platforms barely change, so they are not fetched again during a session.
 export function useGenres() {
   return useQuery({ queryKey: ['genres'], queryFn: fetchGenres, staleTime: Infinity, retry: false })
 }

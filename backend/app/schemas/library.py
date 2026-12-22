@@ -27,7 +27,7 @@ class LibraryUpdate(BaseModel):
         if value is None:
             return None
         if any(item < 1 for item in value):
-            raise ValueError("Identyfikator osiągnięcia musi być dodatni")
+            raise ValueError("Achievement id must be positive")
         return list(dict.fromkeys(value))
 
 

@@ -1,5 +1,5 @@
 {
- "_comment": "Dane przykładowe dla trybu RAWG_MOCK=true (bez klucza RAWG albo gdy RAWG nie działa). Identyfikatory i okładki pochodzą z RAWG (stan na 22.11.2026), pozostałe wartości (oceny, Metacritic, platformy, opisy) są przybliżone.",
+ "_comment": "Sample data for RAWG_MOCK=true (no RAWG key, or RAWG is down). Ids and covers come from RAWG (as of 22.11.2026); the other values (ratings, Metacritic, platforms, descriptions) are approximate.",
  "games": [
   {
    "id": 3498,
@@ -24,7 +24,7 @@
    "rating": 4.47,
    "ratings_count": 6666,
    "added": 20000,
-   "description": "Trzech przestępców planuje serię skoków w fikcyjnym Los Santos. Otwarty świat, misje fabularne i tryb online.",
+   "description": "Three criminals plan a series of heists in the fictional city of Los Santos. Open world, story missions and an online mode.",
    "background_image": "https://media.rawg.io/media/games/20a/20aa03a10cda45239fe22d035c0ebe64.jpg"
   },
   {
@@ -50,7 +50,7 @@
    "rating": 4.66,
    "ratings_count": 6550,
    "added": 19650,
-   "description": "Geralt z Rivii szuka swojej przybranej córki Ciri w ogromnym, otwartym świecie pełnym potworów i trudnych wyborów.",
+   "description": "Geralt of Rivia searches for his adopted daughter Ciri in a huge open world full of monsters and hard choices.",
    "background_image": "https://media.rawg.io/media/games/618/618c2031a07bbff6b4f611f10b6bcdbc.jpg"
   },
   {
@@ -74,7 +74,7 @@
    "rating": 4.61,
    "ratings_count": 6433,
    "added": 19300,
-   "description": "Logiczna gra z perspektywy pierwszej osoby: portale, fizyka i złośliwa sztuczna inteligencja GLaDOS. Tryb kooperacji dla dwóch graczy.",
+   "description": "A first-person puzzle game about portals, physics and the spiteful AI GLaDOS, with a two-player co-op mode.",
    "background_image": "https://media.rawg.io/media/games/2ba/2bac0e87cf45e5b508f227d281c9252a.jpg"
   },
   {
@@ -98,7 +98,7 @@
    "rating": 3.57,
    "ratings_count": 6316,
    "added": 18950,
-   "description": "Drużynowa strzelanka taktyczna: terroryści kontra antyterroryści w krótkich, intensywnych rundach.",
+   "description": "A team-based tactical shooter: terrorists against counter-terrorists in short, intense rounds.",
    "background_image": "https://media.rawg.io/media/games/736/73619bd336c894d6941d926bfd563946.jpg"
   },
   {
@@ -123,7 +123,7 @@
    "rating": 4.05,
    "ratings_count": 6200,
    "added": 18600,
-   "description": "Młoda Lara Croft rozbija się na tajemniczej wyspie i musi przetrwać. Restart serii z naciskiem na eksplorację i walkę.",
+   "description": "A young Lara Croft is shipwrecked on a mysterious island and has to survive. A series reboot focused on exploration and combat.",
    "background_image": "https://media.rawg.io/media/games/021/021c4e21a1824d2526f925eff6324653.jpg"
   },
   {
@@ -150,7 +150,7 @@
    "rating": 4.42,
    "ratings_count": 6083,
    "added": 18250,
-   "description": "Smoki powracają do Skyrim, a gracz odkrywa, że jest Smoczym Dziecięciem. Ogromny otwarty świat i swoboda rozwoju postaci.",
+   "description": "Dragons return to Skyrim and the player learns they are Dragonborn. A huge open world and freedom to build your character.",
    "background_image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg"
   },
   {
@@ -172,7 +172,7 @@
    "rating": 4.59,
    "ratings_count": 5966,
    "added": 17900,
-   "description": "Arthur Morgan i gang Van der Lindego uciekają przed prawem u schyłku epoki Dzikiego Zachodu.",
+   "description": "Arthur Morgan and the Van der Linde gang flee the law as the Wild West era comes to an end.",
    "background_image": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg"
   },
   {
@@ -195,7 +195,7 @@
    "rating": 4.09,
    "ratings_count": 5850,
    "added": 17550,
-   "description": "Kooperacyjna strzelanka dla czterech graczy: przebijanie się przez hordy zombie na amerykańskim Południu.",
+   "description": "A four-player co-op shooter: fight through hordes of zombies across the American South.",
    "background_image": "https://media.rawg.io/media/games/d58/d588947d4286e7b5e0e12e1bea7d9844.jpg"
   },
   {
@@ -220,7 +220,7 @@
    "rating": 4.38,
    "ratings_count": 5733,
    "added": 17200,
-   "description": "Booker DeWitt trafia do latającego miasta Columbia, by uratować tajemniczą Elizabeth.",
+   "description": "Booker DeWitt travels to the flying city of Columbia to rescue the mysterious Elizabeth.",
    "background_image": "https://media.rawg.io/media/games/fc1/fc1307a2774506b5bd65d7e8424664a7.jpg"
   },
   {
@@ -247,7 +247,7 @@
    "rating": 4.11,
    "ratings_count": 5616,
    "added": 16850,
-   "description": "Studentka Max odkrywa, że potrafi cofać czas, i próbuje zapobiec katastrofie w miasteczku Arcadia Bay.",
+   "description": "Student Max discovers she can rewind time and tries to stop a disaster in the town of Arcadia Bay.",
    "background_image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg"
   },
   {
@@ -275,7 +275,7 @@
    "rating": 4.03,
    "ratings_count": 5500,
    "added": 16500,
-   "description": "Strzelanka z elementami RPG i milionami broni. Łowcy Skarbów walczą z Przystojnym Jackiem na planecie Pandora.",
+   "description": "A shooter with RPG elements and millions of guns. Vault Hunters fight Handsome Jack on the planet Pandora.",
    "background_image": "https://media.rawg.io/media/games/49c/49c3dfa4ce2f6f140cc4825868e858cb.jpg"
   },
   {
@@ -300,7 +300,7 @@
    "rating": 4.48,
    "ratings_count": 5383,
    "added": 16150,
-   "description": "Gordon Freeman wraca do City 17 opanowanego przez Kombinat. Klasyka strzelanek z fizyką i łamigłówkami.",
+   "description": "Gordon Freeman returns to City 17, now ruled by the Combine. A shooter classic with physics and puzzles.",
    "background_image": "https://media.rawg.io/media/games/b8c/b8c243eaa0fbac8115e0cdccac3f91dc.jpg"
   },
   {
@@ -326,7 +326,7 @@
    "rating": 4.51,
    "ratings_count": 5266,
    "added": 15800,
-   "description": "Krótka, logiczna gra o pistolecie tworzącym portale i ośrodku badawczym Aperture Science.",
+   "description": "A short puzzle game about a gun that makes portals and the Aperture Science research facility.",
    "background_image": "https://media.rawg.io/media/games/7fa/7fa0b586293c5861ee32490e953a4996.jpg"
   },
   {
@@ -357,7 +357,7 @@
    "rating": 4.15,
    "ratings_count": 5150,
    "added": 15450,
-   "description": "Mroczna, czarno-biała platformówka logiczna o chłopcu szukającym siostry na skraju piekła.",
+   "description": "A dark, black-and-white puzzle platformer about a boy searching for his sister on the edge of hell.",
    "background_image": "https://media.rawg.io/media/games/942/9424d6bb763dc38d9378b488603c87fa.jpg"
   },
   {
@@ -378,7 +378,7 @@
    "rating": 4.56,
    "ratings_count": 5033,
    "added": 15100,
-   "description": "Kratos i jego syn Atreus wyruszają w podróż przez krainy nordyckiej mitologii.",
+   "description": "Kratos and his son Atreus set out on a journey through the realms of Norse mythology.",
    "background_image": "https://media.rawg.io/media/games/4be/4be6a6ad0364751a96229c56bf69be59.jpg"
   },
   {
@@ -403,7 +403,7 @@
    "rating": 4.16,
    "ratings_count": 4916,
    "added": 14750,
-   "description": "RPG akcji w otwartym świecie Night City. Najemnik V walczy o przetrwanie z chipem legendy w głowie.",
+   "description": "An open-world action RPG set in Night City. The mercenary V fights to survive with a legend's chip in their head.",
    "background_image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg"
   },
   {
@@ -425,7 +425,7 @@
    "rating": 3.81,
    "ratings_count": 4800,
    "added": 14400,
-   "description": "Ocalały z Krypty 111 szuka porwanego syna na postapokaliptycznych pustkowiach Bostonu.",
+   "description": "The Sole Survivor of Vault 111 searches for their kidnapped son in the post-apocalyptic wasteland of Boston.",
    "background_image": "https://media.rawg.io/media/games/d82/d82990b9c67ba0d2d09d4e6fa88885a7.jpg"
   },
   {
@@ -456,7 +456,7 @@
    "rating": 4.42,
    "ratings_count": 4683,
    "added": 14050,
-   "description": "Budowanie, kopanie i przetrwanie w nieskończonym świecie z bloków.",
+   "description": "Building, mining and survival in an endless world made of blocks.",
    "background_image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg"
   },
   {
@@ -482,7 +482,7 @@
    "rating": 4.4,
    "ratings_count": 4566,
    "added": 13700,
-   "description": "Metroidvania o rycerzu eksplorującym upadłe królestwo owadów Hallownest.",
+   "description": "A metroidvania about a knight exploring Hallownest, a fallen kingdom of insects.",
    "background_image": "https://media.rawg.io/media/games/4cf/4cfc6b7f1850590a4634b08bfab308ab.jpg"
   },
   {
@@ -510,7 +510,7 @@
    "rating": 4.4,
    "ratings_count": 4450,
    "added": 13350,
-   "description": "Symulator farmy: uprawa roślin, hodowla zwierząt i życie w małym miasteczku.",
+   "description": "A farming sim: grow crops, raise animals and settle into life in a small town.",
    "background_image": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg"
   },
   {
@@ -537,7 +537,7 @@
    "rating": 4.5,
    "ratings_count": 4333,
    "added": 13000,
-   "description": "Roguelike akcji: Zagreus, syn Hadesa, próbuje uciec z podziemi greckiej mitologii.",
+   "description": "An action roguelike: Zagreus, son of Hades, tries to escape the underworld of Greek myth.",
    "background_image": "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg"
   },
   {
@@ -562,7 +562,7 @@
    "rating": 4.3,
    "ratings_count": 4216,
    "added": 12650,
-   "description": "Wymagająca platformówka o Madeline, która wspina się na górę Celeste i mierzy się z własnymi lękami.",
+   "description": "A demanding platformer about Madeline, who climbs Celeste Mountain and faces her own anxieties.",
    "background_image": "https://media.rawg.io/media/games/594/59487800889ebac294c7c2c070d02356.jpg"
   },
   {
@@ -592,7 +592,7 @@
    "rating": 4.1,
    "ratings_count": 4100,
    "added": 12300,
-   "description": "Dwuwymiarowa przygoda: kopanie, budowanie, walka z bossami i eksploracja.",
+   "description": "A 2D adventure of digging, building, boss fights and exploration.",
    "background_image": "https://media.rawg.io/media/games/f46/f466571d536f2e3ea9e815ad17177501.jpg"
   },
   {
@@ -614,7 +614,7 @@
    "rating": 4.4,
    "ratings_count": 3983,
    "added": 11950,
-   "description": "Trudne RPG akcji w umierającym królestwie Lothric. Wymagająca walka i mroczny klimat.",
+   "description": "A hard action RPG set in Lothric, a dying kingdom. Demanding combat and a dark atmosphere.",
    "background_image": "https://media.rawg.io/media/games/da1/da1b267764d77221f07a4386b6548e5a.jpg"
   },
   {
@@ -638,7 +638,7 @@
    "rating": 4.4,
    "ratings_count": 3866,
    "added": 11600,
-   "description": "RPG akcji w otwartym świecie Ziem Pomiędzy, stworzonym przez FromSoftware we współpracy z G.R.R. Martinem.",
+   "description": "An open-world action RPG in the Lands Between, made by FromSoftware with George R. R. Martin.",
    "background_image": "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg"
   },
   {
@@ -659,7 +659,7 @@
    "rating": 4.5,
    "ratings_count": 3750,
    "added": 11250,
-   "description": "Link budzi się po stu latach i przemierza otwarty Hyrule, by pokonać Klątwę Ganona.",
+   "description": "Link wakes up after a hundred years and crosses an open Hyrule to defeat Calamity Ganon.",
    "background_image": "https://media.rawg.io/media/games/cc1/cc196a5ad763955d6532cdba236f730c.jpg"
   },
   {
@@ -681,7 +681,7 @@
    "rating": 4.4,
    "ratings_count": 3633,
    "added": 10900,
-   "description": "Shinobi Wilk walczy o ocalenie swojego pana w Japonii epoki Sengoku. Precyzyjna walka mieczem.",
+   "description": "The shinobi Wolf fights to save his lord in Sengoku-era Japan. Precise sword combat.",
    "background_image": "https://media.rawg.io/media/games/67f/67f62d1f062a6164f57575e0604ee9f6.jpg"
   },
   {
@@ -704,7 +704,7 @@
    "rating": 4.5,
    "ratings_count": 3516,
    "added": 10550,
-   "description": "Komandor Shepard kompletuje drużynę na samobójczą misję przeciwko Zbieraczom.",
+   "description": "Commander Shepard assembles a squad for a suicide mission against the Collectors.",
    "background_image": "https://media.rawg.io/media/games/3cf/3cff89996570cf29a10eb9cd967dcf73.jpg"
   },
   {
@@ -727,7 +727,7 @@
    "rating": 4.38,
    "ratings_count": 3400,
    "added": 10200,
-   "description": "Szybka strzelanka: Doom Slayer walczy z demonami w bazie na Marsie i w piekle.",
+   "description": "A fast shooter: the Doom Slayer fights demons on a base on Mars and in hell.",
    "background_image": "https://media.rawg.io/media/games/587/587588c64afbff80e6f444eb2e46f9da.jpg"
   },
   {
@@ -753,7 +753,7 @@
    "rating": 3.9,
    "ratings_count": 3283,
    "added": 9850,
-   "description": "Piłka nożna samochodami z napędem rakietowym. Krótkie mecze online.",
+   "description": "Soccer with rocket-powered cars. Short online matches.",
    "background_image": "https://media.rawg.io/media/games/8cc/8cce7c0e99dcc43d66c8efd42f9d03e3.jpg"
   },
   {
@@ -775,7 +775,7 @@
    "rating": 3.6,
    "ratings_count": 3166,
    "added": 9500,
-   "description": "Gra towarzyska online: załoga statku szuka zdrajców, którzy sabotują misję.",
+   "description": "An online party game: a ship's crew hunts for impostors sabotaging the mission.",
    "background_image": "https://media.rawg.io/media/games/e74/e74458058b35e01c1ae3feeb39a3f724.jpg"
   },
   {
@@ -801,7 +801,7 @@
    "rating": 3.3,
    "ratings_count": 3050,
    "added": 9150,
-   "description": "Battle royale dla stu graczy z budowaniem konstrukcji i sezonowymi wydarzeniami.",
+   "description": "A 100-player battle royale with building and seasonal events.",
    "background_image": "https://media.rawg.io/media/games/dcb/dcbb67f371a9a28ea38ffd73ee0f53f3.jpg"
   },
   {
@@ -826,7 +826,7 @@
    "rating": 3.6,
    "ratings_count": 2933,
    "added": 8800,
-   "description": "Drużynowe battle royale w świecie Titanfalla z bohaterami o unikalnych umiejętnościach.",
+   "description": "A team battle royale set in the Titanfall universe, with heroes who each have unique abilities.",
    "background_image": "https://media.rawg.io/media/games/737/737ea5662211d2e0bbd6f5989189e4f1.jpg"
   },
   {
@@ -849,7 +849,7 @@
    "rating": 3.9,
    "ratings_count": 2816,
    "added": 8450,
-   "description": "Drużynowa strzelanka z bohaterami o różnych rolach: tank, wsparcie, obrażenia.",
+   "description": "A team shooter with heroes in different roles: tank, support and damage.",
    "background_image": "https://media.rawg.io/media/games/4ea/4ea507ceebeabb43edbc09468f5aaac6.jpg"
   },
   {
@@ -871,7 +871,7 @@
    "rating": 3.0,
    "ratings_count": 2700,
    "added": 8100,
-   "description": "Gra MOBA: dwie drużyny po pięciu bohaterów walczą o zniszczenie bazy przeciwnika.",
+   "description": "A MOBA: two teams of five heroes fight to destroy the enemy base.",
    "background_image": "https://media.rawg.io/media/games/6fc/6fcf4cd3b17c288821388e6085bb0fc9.jpg"
   },
   {
@@ -895,7 +895,7 @@
    "rating": 3.4,
    "ratings_count": 2583,
    "added": 7750,
-   "description": "Kooperacyjna strzelanka akcji online o kosmicznych ninja Tenno.",
+   "description": "An online co-op action shooter about the Tenno, space ninjas.",
    "background_image": "https://media.rawg.io/media/games/f87/f87457e8347484033cb34cde6101d08d.jpg"
   },
   {
@@ -918,7 +918,7 @@
    "rating": 3.1,
    "ratings_count": 2466,
    "added": 7400,
-   "description": "Battle royale: sto osób ląduje na wyspie i walczy o przetrwanie do końca.",
+   "description": "A battle royale: a hundred players land on an island and fight until one is left.",
    "background_image": "https://media.rawg.io/media/games/1bd/1bd2657b81eb0c99338120ad444b24ff.jpg"
   },
   {
@@ -944,7 +944,7 @@
    "rating": 4.0,
    "ratings_count": 2350,
    "added": 7050,
-   "description": "Turowa strategia: rozwój cywilizacji od epoki kamienia po erę informacji.",
+   "description": "A turn-based strategy game: grow a civilization from the Stone Age to the Information Age.",
    "background_image": "https://media.rawg.io/media/games/997/997ab4d67e96fb20a4092383477d4463.jpg"
   },
   {
@@ -969,7 +969,7 @@
    "rating": 4.1,
    "ratings_count": 2233,
    "added": 6700,
-   "description": "Symulator budowy miasta: drogi, strefy, transport publiczny i zarządzanie budżetem.",
+   "description": "A city builder: roads, zoning, public transport and managing the budget.",
    "background_image": "https://media.rawg.io/media/games/25c/25c4776ab5723d5d735d8bf617ca12d9.jpg"
   },
   {
@@ -996,7 +996,7 @@
    "rating": 4.4,
    "ratings_count": 2116,
    "added": 6350,
-   "description": "RPG detektywistyczne bez walki: detektyw z amnezją rozwiązuje sprawę morderstwa w mieście Revachol.",
+   "description": "A detective RPG without combat: an amnesiac detective solves a murder in the city of Revachol.",
    "background_image": "https://media.rawg.io/media/games/840/8408ad3811289a6a5830cae60fb0b62a.jpg"
   },
   {
@@ -1020,7 +1020,7 @@
    "rating": 4.6,
    "ratings_count": 2000,
    "added": 6000,
-   "description": "RPG w świecie Dungeons & Dragons z turową walką i ogromną swobodą wyborów.",
+   "description": "An RPG set in the Dungeons & Dragons world, with turn-based combat and huge freedom of choice.",
    "background_image": "https://media.rawg.io/media/games/699/69907ecf13f172e9e144069769c3be73.jpg"
   },
   {
@@ -1046,7 +1046,7 @@
    "rating": 4.2,
    "ratings_count": 1883,
    "added": 5650,
-   "description": "RPG akcji w Hogwarcie w XIX wieku: nauka zaklęć i odkrywanie tajemnic szkoły.",
+   "description": "An action RPG at Hogwarts in the 19th century: learn spells and uncover the school's secrets.",
    "background_image": "https://media.rawg.io/media/games/044/044b2ee023930ca138deda151f40c18c.jpg"
   },
   {
@@ -1069,7 +1069,7 @@
    "rating": 4.4,
    "ratings_count": 1766,
    "added": 5300,
-   "description": "Remake klasycznego survival horroru: Leon Kennedy ratuje córkę prezydenta w wiosce w Hiszpanii.",
+   "description": "A remake of the survival horror classic: Leon Kennedy rescues the president's daughter in a village in Spain.",
    "background_image": "https://media.rawg.io/media/games/51a/51a404b9918a0b19fc704a3ca248c69f.jpg"
   },
   {
@@ -1091,7 +1091,7 @@
    "rating": 4.5,
    "ratings_count": 1650,
    "added": 4950,
-   "description": "Samuraj Jin Sakai broni wyspy Cuszima przed inwazją Mongołów w 1274 roku.",
+   "description": "The samurai Jin Sakai defends Tsushima Island against the Mongol invasion of 1274.",
    "background_image": "https://media.rawg.io/media/games/f24/f2493ea338fe7bd3c7d73750a85a0959.jpeg"
   },
   {
@@ -1113,7 +1113,7 @@
    "rating": 4.3,
    "ratings_count": 1533,
    "added": 4600,
-   "description": "Łowczyni Aloy odkrywa tajemnicę świata, w którym ludzie żyją obok maszyn przypominających zwierzęta.",
+   "description": "The hunter Aloy uncovers the secret of a world where people live alongside animal-like machines.",
    "background_image": "https://media.rawg.io/media/games/b7d/b7d3f1715fa8381a4e780173a197a615.jpg"
   },
   {
@@ -1135,7 +1135,7 @@
    "rating": 4.0,
    "ratings_count": 1416,
    "added": 4250,
-   "description": "Kurier Sam Porter Bridges łączy podzieloną Amerykę po tajemniczej katastrofie.",
+   "description": "The courier Sam Porter Bridges reconnects a divided America after a mysterious catastrophe.",
    "background_image": "https://media.rawg.io/media/games/2ad/2ad87a4a69b1104f02435c14c5196095.jpg"
   },
   {
@@ -1161,7 +1161,7 @@
    "rating": 4.4,
    "ratings_count": 1300,
    "added": 3900,
-   "description": "Kooperacyjna przygoda dla dwóch graczy o parze zamienionej w lalki, która musi naprawić swój związek.",
+   "description": "A two-player co-op adventure about a couple turned into dolls who have to fix their relationship.",
    "background_image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg"
   },
   {
@@ -1188,7 +1188,7 @@
    "rating": 4.3,
    "ratings_count": 1183,
    "added": 3550,
-   "description": "Mroczna platformówka logiczna o chłopcu uciekającym przed tajemniczą organizacją.",
+   "description": "A dark puzzle platformer about a boy running from a mysterious organization.",
    "background_image": "https://media.rawg.io/media/games/d5a/d5a24f9f71315427fa6e966fdd98dfa6.jpg"
   },
   {
@@ -1212,7 +1212,7 @@
    "rating": 4.3,
    "ratings_count": 1066,
    "added": 3200,
-   "description": "Nietypowe RPG, w którym nie trzeba nikogo zabijać. Dziecko spada do podziemnego świata potworów.",
+   "description": "An unusual RPG where you don't have to kill anyone. A child falls into an underground world of monsters.",
    "background_image": "https://media.rawg.io/media/games/ffe/ffed87105b14f5beff72ff44a7793fd5.jpg"
   },
   {
@@ -1236,7 +1236,7 @@
    "rating": 3.5,
    "ratings_count": 950,
    "added": 2850,
-   "description": "Taktyczna strzelanka drużynowa z niszczalnym otoczeniem i operatorami o specjalnych gadżetach.",
+   "description": "A tactical team shooter with destructible environments and operators with special gadgets.",
    "background_image": "https://media.rawg.io/media/games/b34/b3419c2706f8f8dbe40d08e23642ad06.jpg"
   }
  ]

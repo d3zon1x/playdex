@@ -11,11 +11,11 @@ def check_release_window(value: str) -> tuple[date, date]:
     """Return (start, end) or raise ValueError with a message for the user."""
     parts = value.split(",")
     if len(parts) != 2:
-        raise ValueError("Parametr dates musi mieć format YYYY-MM-DD,YYYY-MM-DD")
+        raise ValueError("Parameter dates must have the format YYYY-MM-DD,YYYY-MM-DD")
     try:
         start, end = (date.fromisoformat(part) for part in parts)
     except ValueError as exc:
-        raise ValueError("Parametr dates zawiera nieprawidłową datę") from exc
+        raise ValueError("Parameter dates contains an invalid date") from exc
     if start > end:
-        raise ValueError("Początek zakresu dat nie może być późniejszy niż koniec")
+        raise ValueError("The start of the date range cannot be later than its end")
     return start, end

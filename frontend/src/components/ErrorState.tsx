@@ -1,3 +1,5 @@
+import { buttonSecondary } from '../lib/ui'
+
 type ErrorStateProps = {
   message: string
   onRetry: () => void
@@ -7,15 +9,10 @@ type ErrorStateProps = {
 /** Error message with a "try again" button (wired to TanStack Query's `refetch`). */
 export function ErrorState({ message, onRetry, retrying = false }: ErrorStateProps) {
   return (
-    <div role="alert" className="mt-4 flex flex-wrap items-center gap-3">
-      <p className="text-slate-300">{message}</p>
-      <button
-        type="button"
-        className="rounded-full border border-white/15 px-3 py-1.5 text-sm hover:bg-white/10 disabled:text-slate-500"
-        disabled={retrying}
-        onClick={onRetry}
-      >
-        {retrying ? 'Ponawianie…' : 'Spróbuj ponownie'}
+    <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-pd-surface px-5 py-4">
+      <p className="m-0 text-pd-text">{message}</p>
+      <button type="button" className={buttonSecondary} disabled={retrying} onClick={onRetry}>
+        {retrying ? 'Retrying…' : 'Try again'}
       </button>
     </div>
   )

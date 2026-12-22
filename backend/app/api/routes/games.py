@@ -59,7 +59,7 @@ def list_games(
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
     if ordering and ordering not in _ORDERING:
-        raise HTTPException(status_code=422, detail="Nieobsługiwane sortowanie")
+        raise HTTPException(status_code=422, detail="Unsupported ordering")
 
     def fetch(upstream_page: int, size: int) -> dict:
         return rawg_client.search_games(
@@ -96,7 +96,7 @@ def _list_games_for_age(
     try:
         start = Cursor.decode(cursor) if cursor else START
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail="Nieprawidłowy parametr cursor") from exc
+        raise HTTPException(status_code=422, detail="Invalid cursor parameter") from exc
 
     def fetch_page(upstream_page: int) -> UpstreamPage[GameRead]:
         try:
@@ -169,7 +169,7 @@ def get_game(rawg_id: int, db: MongoDb) -> GameDetail:
     try:
         document = upsert_game(db, payload, description if isinstance(description, str) else None)
     except (KeyError, TypeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail="Nie udało się pobrać danych z RAWG") from exc
+        raise HTTPException(status_code=502, detail="Could not load data from RAWG") from exc
     return detail_from_document(document)
 
 
@@ -238,5 +238,5 @@ def _id_list(value: str | None, name: str) -> str | None:
         return None
     normalized = ",".join(part.strip() for part in value.split(",") if part.strip())
     if not _ID_LIST.fullmatch(normalized):
-        raise HTTPException(status_code=422, detail=f"Parametr {name} musi być listą identyfikatorów")
+        raise HTTPException(status_code=422, detail=f"Parameter {name} must be a list of ids")
     return normalized

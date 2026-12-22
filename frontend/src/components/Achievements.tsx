@@ -1,7 +1,9 @@
 import type { UseQueryResult } from '@tanstack/react-query'
-import { ErrorState } from './ErrorState'
 import { apiErrorMessage } from '../lib/api'
 import type { Achievement } from '../lib/types'
+import { tile, tileTitle } from '../lib/ui'
+import { ErrorState } from './ErrorState'
+import { CheckIcon } from './icons'
 
 type AchievementsProps = {
   query: UseQueryResult<Achievement[]>
@@ -12,62 +14,81 @@ type AchievementsProps = {
 }
 
 export function Achievements({ query, earnedIds, canToggle, saving, onToggle }: AchievementsProps) {
+  const total = query.data?.length ?? 0
+  const earnedCount = query.data?.filter((achievement) => earnedIds.includes(achievement.id)).length ?? 0
+
   return (
-    <section className="mt-10">
-      <h2 className="text-xl font-medium">Osiągnięcia</h2>
-      {query.isPending && <p className="mt-3 text-sm text-slate-400">Ładowanie osiągnięć…</p>}
+    <section className={`${tile} mt-4 flex flex-col gap-4`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className={tileTitle}>Achievements</h2>
+        {canToggle && total > 0 && (
+          <span className="font-numeric text-sm">
+            <span className="text-pd-accent">{earnedCount}</span>
+            <span className="text-pd-muted"> / {total} earned</span>
+          </span>
+        )}
+      </div>
+      {canToggle && total > 0 && (
+        <div className="h-2 overflow-hidden rounded-full bg-pd-raised" aria-hidden="true">
+          <div className="h-full rounded-full bg-pd-accent" style={{ width: `${(earnedCount / total) * 100}%` }} />
+        </div>
+      )}
+      {query.isPending && <p className="m-0 text-sm text-pd-muted">Loading achievements…</p>}
       {query.isError && (
         <ErrorState
-          message={apiErrorMessage(query.error, 'Nie udało się pobrać osiągnięć.')}
+          message={apiErrorMessage(query.error, 'Could not load achievements.')}
           retrying={query.isFetching}
           onRetry={() => void query.refetch()}
         />
       )}
-      {query.isSuccess && query.data.length === 0 && (
-        <p className="mt-3 text-slate-300">Ta gra nie ma osiągnięć.</p>
-      )}
+      {query.isSuccess && query.data.length === 0 && <p className="m-0 text-pd-muted">This game has no achievements.</p>}
       {query.isSuccess && query.data.length > 0 && (
         <>
           {!canToggle && (
-            <p className="mt-2 text-sm text-slate-400">
-              Dodaj grę do biblioteki, aby zaznaczać zdobyte osiągnięcia.
-            </p>
+            <p className="m-0 text-sm text-pd-muted">Add the game to your library to mark the achievements you earn.</p>
           )}
-          <ul className="mt-4 space-y-3">
+          <ul className="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
             {query.data.map((achievement) => {
               const earned = earnedIds.includes(achievement.id)
               return (
-                <li
-                  key={achievement.id}
-                  className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
-                >
-                  {achievement.image ? (
-                    <img src={achievement.image} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
-                  ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs text-slate-500">
-                      Brak
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium">{achievement.name}</p>
-                    {achievement.description && (
-                      <p className="mt-1 text-sm text-slate-300">{achievement.description}</p>
+                <li key={achievement.id}>
+                  <label
+                    className={`flex items-center gap-4 rounded-2xl p-3 transition ${
+                      earned ? 'bg-pd-raised' : 'bg-pd-bg/60'
+                    } ${canToggle && !saving ? 'cursor-pointer hover:bg-pd-raised' : ''}`}
+                  >
+                    {achievement.image ? (
+                      <img src={achievement.image} alt="" loading="lazy" className="size-12 shrink-0 rounded-xl object-cover" />
+                    ) : (
+                      <span className="size-12 shrink-0 rounded-xl bg-pd-raised" aria-hidden="true" />
                     )}
-                    {achievement.percent != null && (
-                      <p className="mt-1 text-sm text-slate-400">
-                        {formatPercent(achievement.percent)} graczy
-                      </p>
-                    )}
-                  </div>
-                  <label className="flex shrink-0 items-center gap-2 text-sm text-slate-300">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">{achievement.name}</span>
+                      {achievement.description && (
+                        <span className="mt-0.5 block text-sm text-pd-muted">{achievement.description}</span>
+                      )}
+                      {achievement.percent != null && (
+                        <span className="mt-0.5 block font-numeric text-xs text-pd-muted">
+                          {formatPercent(achievement.percent)} of players
+                        </span>
+                      )}
+                    </span>
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-white"
+                      className="peer sr-only"
                       checked={earned}
                       disabled={!canToggle || saving}
                       onChange={() => onToggle(achievement.id)}
                     />
-                    Zdobyte
+                    <span
+                      aria-hidden="true"
+                      className={`flex size-7 shrink-0 items-center justify-center rounded-lg border-2 transition peer-focus-visible:outline-2 peer-focus-visible:outline-pd-accent ${
+                        earned ? 'border-pd-accent bg-pd-accent text-pd-on-accent' : 'border-pd-line-strong'
+                      }`}
+                    >
+                      {earned && <CheckIcon className="size-4" />}
+                    </span>
+                    <span className="sr-only">Earned</span>
                   </label>
                 </li>
               )
@@ -81,5 +102,5 @@ export function Achievements({ query, earnedIds, canToggle, saving, onToggle }: 
 
 function formatPercent(value: number) {
   const rounded = Math.round(value * 10) / 10
-  return `${rounded.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`
+  return `${rounded.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`
 }

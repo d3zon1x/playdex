@@ -4,7 +4,7 @@
  */
 export function yearRangeError(yearFrom: number | null, yearTo: number | null): string | null {
   if (yearFrom != null && yearTo != null && yearFrom > yearTo) {
-    return '„Rok od” nie może być późniejszy niż „Rok do”.'
+    return '“From year” can’t be later than “To year”.'
   }
   return null
 }

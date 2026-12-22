@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useProfileAge } from '../hooks/useProfileAge'
 import { isValidBirthDate, localToday, MIN_BIRTH_DATE } from '../lib/age'
+import { buttonLink, buttonPrimary, errorText, fieldLabel } from '../lib/ui'
 
 /**
  * Asks for the visitor's birth date once, on their first visit. The answer (or a skip) is kept in
@@ -25,7 +26,7 @@ export function AgePrompt() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!isValidBirthDate(value)) {
-      setError('Podaj prawidłową datę urodzenia — od 1900 roku do dziś.')
+      setError('Enter a valid birth date, from 1900 up to today.')
       return
     }
     setBirthDate(value)
@@ -39,19 +40,20 @@ export function AgePrompt() {
       onCancel={(event) => event.preventDefault()}
       // Browsers may still force-close it on repeated Escape presses: reopen until answered.
       onClose={(event) => event.currentTarget.showModal()}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/10 bg-slate-900 p-6 text-slate-100 backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-tile border-0 bg-pd-surface p-7 font-display text-pd-text backdrop:bg-pd-bg/85 backdrop:backdrop-blur-sm"
     >
       <form onSubmit={submit} noValidate>
-        <h2 id="age-prompt-title" className="text-xl font-semibold tracking-tight">
-          Witaj w Playdex
+        <span aria-hidden="true" className="mb-4 block size-9 rounded-xl bg-pd-accent" />
+        <h2 id="age-prompt-title" className="m-0 text-2xl font-bold tracking-tight">
+          Welcome to Playdex
         </h2>
-        <p className="mt-2 text-sm text-slate-400">
-          Podaj datę urodzenia, a pokażemy tylko gry odpowiednie dla Twojego wieku (według klasyfikacji ESRB). Pytamy
-          tylko raz.
+        <p className="mt-2 text-sm text-pd-muted">
+          Enter your birth date and we will only show games that suit your age (based on the ESRB rating). We ask
+          only once.
         </p>
 
-        <label htmlFor="age-prompt-date" className="mt-5 block text-xs font-medium uppercase tracking-wide text-slate-400">
-          Data urodzenia
+        <label htmlFor="age-prompt-date" className={`mt-5 ${fieldLabel}`}>
+          Birth date
         </label>
         <input
           id="age-prompt-date"
@@ -67,10 +69,10 @@ export function AgePrompt() {
           }}
           aria-invalid={error != null}
           aria-describedby={error ? 'age-prompt-error' : undefined}
-          className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 outline-none [color-scheme:dark] focus:border-white/30"
+          className="w-full rounded-xl border border-pd-line bg-pd-raised px-3 py-2.5 text-sm text-pd-text outline-none focus:border-pd-accent"
         />
         {error && (
-          <p id="age-prompt-error" role="alert" className="mt-2 text-sm text-red-400">
+          <p id="age-prompt-error" role="alert" className={`mt-2 ${errorText}`}>
             {error}
           </p>
         )}
@@ -79,12 +81,12 @@ export function AgePrompt() {
           <button
             type="button"
             onClick={() => setBirthDate(null)}
-            className="rounded-full px-4 py-2 text-sm text-slate-400 hover:text-slate-200"
+            className={`px-2 py-2 ${buttonLink}`}
           >
-            Pomiń
+            Skip
           </button>
-          <button type="submit" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:bg-slate-200">
-            Zapisz
+          <button type="submit" className={buttonPrimary}>
+            Save
           </button>
         </div>
       </form>
