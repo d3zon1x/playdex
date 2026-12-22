@@ -2,7 +2,7 @@
 
 /*
  * Design tokens of the new Playdex look („Bento”, see the Redesign issue).
- * Used by /stats for now; the other pages move to them in the redesign.
+ * Every page uses them; shared class lists built on them live in src/lib/ui.ts.
  * Tailwind turns them into classes: bg-pd-surface, text-pd-muted, font-display, rounded-tile…
  */
 @theme {
@@ -27,5 +27,23 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-pd-bg);
+  color: var(--color-pd-text);
+  font-family: var(--font-display);
+}
+
+/* One visible keyboard focus for every control. */
+:focus-visible {
+  outline: 2px solid var(--color-pd-accent);
+  outline-offset: 2px;
+}
+
+select,
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* The browser's own blue "×" in search fields clashes with the palette. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
 }

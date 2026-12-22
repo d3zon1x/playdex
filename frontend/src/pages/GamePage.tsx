@@ -8,12 +8,14 @@ import { StarRating } from '../components/StarRating'
 import { useAchievements, useGame } from '../hooks/useGames'
 import { useLibraryMembership } from '../hooks/useLibraryMembership'
 import { useProfileAge } from '../hooks/useProfileAge'
+import { ArrowLeftIcon, CheckIcon, PlusIcon } from '../components/icons'
 import { apiErrorMessage, isNotFoundError } from '../lib/api'
 import { isLibraryStatus, libraryStatusLabels, libraryStatuses, type LibraryStatus } from '../lib/types'
+import { buttonLink, buttonPrimary, buttonSecondary, errorText, selectInline, tile, tileTitle } from '../lib/ui'
 
 const gameNotFound = {
-  title: 'Nie znaleziono gry',
-  message: 'Nie ma takiej gry w katalogu. Sprawdź adres albo wyszukaj ją na stronie głównej.',
+  title: 'Game not found',
+  message: 'There is no such game in the catalog. Check the address or search for it on the Discover page.',
 }
 
 export function GamePage() {
@@ -23,7 +25,7 @@ export function GamePage() {
   const membership = useLibraryMembership()
   const game = useGame(rawgId, valid)
   const { age } = useProfileAge()
-  // Hooki przed wczesnym `return` niżej — inaczej złamiemy zasady hooków.
+  // Hooks go before the early `return`s below, otherwise the rules of hooks break.
   const [addStatus, setAddStatus] = useState<LibraryStatus>('backlog')
   const ageLimit = game.data?.min_age ?? 0
   const ageBlocked = game.isSuccess && age != null && ageLimit > age
@@ -36,11 +38,12 @@ export function GamePage() {
   if (ageBlocked) {
     return (
       <NotFound
-        title={`Gra dostępna od ${ageLimit} lat`}
+        badge={`${ageLimit}+`}
+        title={`Available from age ${ageLimit}`}
         message={
           game.data?.esrb_rating
-            ? 'Ta gra nie jest odpowiednia dla Twojego wieku.'
-            : 'Ta gra nie ma klasyfikacji wiekowej ESRB, więc pokazujemy ją tylko dorosłym.'
+            ? 'This game is not suitable for your age.'
+            : 'This game has no ESRB rating, so we only show it to adults.'
         }
       />
     )
@@ -53,146 +56,185 @@ export function GamePage() {
 
   return (
     <section>
-      <Link to="/" className="text-sm text-slate-400 hover:text-slate-200">
-        Wróć do katalogu
+      <Link to="/" className={`inline-flex items-center gap-2 ${buttonLink}`}>
+        <ArrowLeftIcon />
+        Back to catalog
       </Link>
 
       {game.isPending && <GameDetailSkeleton />}
       {game.isError && (
         <ErrorState
-          message={apiErrorMessage(game.error, 'Nie udało się pobrać gry.')}
+          message={apiErrorMessage(game.error, 'Could not load the game.')}
           retrying={game.isFetching}
           onRetry={() => void game.refetch()}
         />
       )}
       {game.isSuccess && (
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr]">
-          {game.data.background_image ? (
-            <img
-              src={game.data.background_image}
-              alt=""
-              className="aspect-video w-full rounded-2xl object-cover"
-            />
-          ) : (
-            <div className="flex aspect-video items-center justify-center rounded-2xl bg-slate-900 text-slate-500">
-              Brak okładki
-            </div>
-          )}
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-4xl font-semibold tracking-tight">{game.data.name}</h1>
-              {ageLimit > 0 && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-sm text-slate-100">{ageLimit}+</span>
+        <>
+          <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="overflow-hidden rounded-tile bg-pd-surface">
+              {game.data.background_image ? (
+                <img
+                  src={game.data.background_image}
+                  alt=""
+                  className="aspect-video size-full object-cover lg:aspect-auto lg:min-h-[420px]"
+                />
+              ) : (
+                <div className="flex aspect-video items-center justify-center text-pd-muted lg:h-full">No cover</div>
               )}
             </div>
-            <p className="mt-3 text-slate-300">
-              {game.data.released ?? 'Data wydania nieznana'}
-              {game.data.rating == null ? '' : ` · RAWG ${game.data.rating.toFixed(1)}`}
-              {game.data.metacritic == null ? '' : ` · Metacritic ${game.data.metacritic}`}
-            </p>
-            <p className="mt-2 text-sm text-slate-400">
-              {game.data.esrb_rating
-                ? `Klasyfikacja wiekowa ESRB: ${game.data.esrb_rating}`
-                : 'Brak klasyfikacji wiekowej ESRB — gra dostępna tylko dla dorosłych.'}
-            </p>
-            {game.data.genres.length > 0 && (
-              <p className="mt-4 text-sm text-slate-300">
-                {game.data.genres.map((genre) => genre.name).join(', ')}
-              </p>
-            )}
-            {game.data.platforms.length > 0 && (
-              <p className="mt-2 text-sm text-slate-400">
-                {game.data.platforms.map((platform) => platform.name).join(', ')}
-              </p>
-            )}
-            {membership.library.isError ? (
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
-                <p className="text-slate-400">Nie udało się sprawdzić biblioteki.</p>
-                <button
-                  type="button"
-                  className="rounded-full border border-white/15 px-3 py-1.5 hover:bg-white/10 disabled:text-slate-500"
-                  disabled={membership.library.isFetching}
-                  onClick={() => void membership.library.refetch()}
-                >
-                  Spróbuj ponownie
-                </button>
-              </div>
-            ) : inLibrary ? (
-              <p className="mt-6 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm text-slate-200">
-                W bibliotece · {libraryStatusLabels[entry.status]}
-              </p>
-            ) : (
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <label htmlFor="add-status" className="sr-only">
-                  Status w bibliotece
-                </label>
-                <select
-                  id="add-status"
-                  className="rounded-full border border-white/15 bg-slate-900 px-3 py-2 text-sm text-slate-100 disabled:text-slate-500"
-                  value={addStatus}
-                  disabled={membership.library.isPending || pending}
-                  onChange={(event) => {
-                    if (isLibraryStatus(event.target.value)) setAddStatus(event.target.value)
-                  }}
-                >
-                  {libraryStatuses.map((value) => (
-                    <option key={value} value={value}>
-                      {libraryStatusLabels[value]}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:bg-slate-200 disabled:cursor-default disabled:bg-white/20 disabled:text-slate-300"
-                  disabled={membership.library.isPending || pending}
-                  onClick={() => membership.add.mutate({ rawgId, status: addStatus })}
-                >
-                  {pending ? 'Dodawanie…' : 'Dodaj do biblioteki'}
-                </button>
-              </div>
-            )}
-            {membership.add.isError && (
-              <p className="mt-3 text-sm text-rose-300">
-                {apiErrorMessage(membership.add.error, 'Nie udało się dodać gry do biblioteki.')}
-              </p>
-            )}
-            {entry && (
-              <div className="mt-4">
-                <p className="mb-1 text-sm text-slate-400">Twoja ocena</p>
-                <StarRating
-                  value={entry.user_rating}
-                  disabled={ratingPending}
-                  onChange={(rating) => membership.update.mutate({ id: entry.id, body: { user_rating: rating } })}
-                />
-                {membership.update.isError && (
-                  <p className="mt-2 text-sm text-rose-300">
-                    {apiErrorMessage(membership.update.error, 'Nie udało się zapisać oceny.')}
+
+            <div className="flex flex-col gap-4">
+              <div className={`${tile} flex flex-1 flex-col gap-5`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  {ageLimit > 0 && (
+                    <span className="rounded-full bg-pd-raised px-2.5 py-1 text-xs font-semibold">{ageLimit}+</span>
+                  )}
+                  <span className="text-sm text-pd-muted">
+                    {game.data.esrb_rating ? `ESRB: ${game.data.esrb_rating}` : 'No ESRB rating — adults only'}
+                  </span>
+                </div>
+                <h1 className="m-0 text-[clamp(32px,4.5vw,52px)] font-bold leading-[1.02] tracking-[-0.04em]">
+                  {game.data.name}
+                </h1>
+                {game.data.genres.length > 0 && (
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {game.data.genres.map((genre) => (
+                      <li key={genre.id} className="rounded-full border border-pd-line px-3 py-1 text-sm">
+                        {genre.name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {game.data.platforms.length > 0 && (
+                  <p className="m-0 text-sm text-pd-muted">
+                    {game.data.platforms.map((platform) => platform.name).join(' · ')}
                   </p>
                 )}
               </div>
-            )}
-            <p className="mt-6 max-w-3xl whitespace-pre-line leading-relaxed text-slate-300">
-              {game.data.description || 'Brak opisu.'}
-            </p>
+
+              <div className="grid grid-cols-3 gap-4">
+                <StatTile label="RAWG" value={game.data.rating == null ? '—' : game.data.rating.toFixed(1)} tone="accent" />
+                <StatTile label="Metacritic" value={game.data.metacritic == null ? '—' : String(game.data.metacritic)} tone="accent-2" />
+                <StatTile label="Released" value={game.data.released?.slice(0, 4) ?? '—'} />
+              </div>
+            </div>
           </div>
-        </div>
-      )}
-      {game.isSuccess && (
-        <Achievements
-          query={achievements}
-          earnedIds={entry?.earned_achievement_ids ?? []}
-          canToggle={entry != null}
-          saving={membership.update.isPending && membership.update.variables?.id === entry?.id}
-          onToggle={(achievementId) => {
-            if (!entry) return
-            const earned = entry.earned_achievement_ids ?? []
-            const next = earned.includes(achievementId)
-              ? earned.filter((id) => id !== achievementId)
-              : [...earned, achievementId]
-            membership.update.mutate({ id: entry.id, body: { earned_achievement_ids: next } })
-          }}
-        />
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <section className={`${tile} flex flex-col gap-4`}>
+              <h2 className={tileTitle}>Your library</h2>
+              {membership.library.isError ? (
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="m-0 text-pd-muted">Couldn't check your library.</p>
+                  <button
+                    type="button"
+                    className={buttonSecondary}
+                    disabled={membership.library.isFetching}
+                    onClick={() => void membership.library.refetch()}
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : inLibrary ? (
+                <>
+                  <p className="m-0 inline-flex w-fit items-center gap-2 rounded-full bg-pd-raised px-4 py-2 text-sm">
+                    <CheckIcon className="size-4 text-pd-accent" />
+                    In your library · {libraryStatusLabels[entry.status]}
+                  </p>
+                  <div>
+                    <p className="mb-2 mt-0 text-sm text-pd-muted">Your rating</p>
+                    <StarRating
+                      value={entry.user_rating}
+                      disabled={ratingPending}
+                      onChange={(rating) => membership.update.mutate({ id: entry.id, body: { user_rating: rating } })}
+                    />
+                    {membership.update.isError && (
+                      <p role="alert" className={`mt-2 ${errorText}`}>
+                        {apiErrorMessage(membership.update.error, 'Could not save your rating.')}
+                      </p>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center gap-2">
+                  <label htmlFor="add-status" className="sr-only">
+                    Library status
+                  </label>
+                  <select
+                    id="add-status"
+                    className={selectInline}
+                    value={addStatus}
+                    disabled={membership.library.isPending || pending}
+                    onChange={(event) => {
+                      if (isLibraryStatus(event.target.value)) setAddStatus(event.target.value)
+                    }}
+                  >
+                    {libraryStatuses.map((value) => (
+                      <option key={value} value={value}>
+                        {libraryStatusLabels[value]}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className={buttonPrimary}
+                    disabled={membership.library.isPending || pending}
+                    onClick={() => membership.add.mutate({ rawgId, status: addStatus })}
+                  >
+                    <PlusIcon />
+                    {pending ? 'Adding…' : 'Add to library'}
+                  </button>
+                </div>
+              )}
+              {membership.add.isError && (
+                <p role="alert" className={`m-0 ${errorText}`}>
+                  {apiErrorMessage(membership.add.error, 'Could not add the game to your library.')}
+                </p>
+              )}
+            </section>
+
+            <section className={`${tile} flex flex-col gap-3`}>
+              <h2 className={tileTitle}>About</h2>
+              <p className="m-0 max-w-[68ch] whitespace-pre-line leading-relaxed text-pd-text/90">
+                {game.data.description || 'No description.'}
+              </p>
+            </section>
+          </div>
+
+          <Achievements
+            query={achievements}
+            earnedIds={entry?.earned_achievement_ids ?? []}
+            canToggle={entry != null}
+            saving={membership.update.isPending && membership.update.variables?.id === entry?.id}
+            onToggle={(achievementId) => {
+              if (!entry) return
+              const earned = entry.earned_achievement_ids ?? []
+              const next = earned.includes(achievementId)
+                ? earned.filter((id) => id !== achievementId)
+                : [...earned, achievementId]
+              membership.update.mutate({ id: entry.id, body: { earned_achievement_ids: next } })
+            }}
+          />
+        </>
       )}
     </section>
+  )
+}
+
+function StatTile({ label, value, tone }: { label: string; value: string; tone?: 'accent' | 'accent-2' }) {
+  const look =
+    tone === 'accent'
+      ? 'bg-pd-accent text-pd-on-accent'
+      : tone === 'accent-2'
+        ? 'bg-pd-accent-2 text-pd-on-accent'
+        : 'bg-pd-surface text-pd-text'
+  return (
+    <div className={`flex flex-col justify-between gap-3 rounded-tile p-5 ${look}`}>
+      <span className="text-sm font-semibold opacity-80">{label}</span>
+      <span className="font-numeric text-[clamp(28px,3.5vw,40px)] font-semibold leading-none tracking-tight">
+        {value}
+      </span>
+    </div>
   )
 }

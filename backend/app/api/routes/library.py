@@ -38,7 +38,7 @@ def list_library(
 @router.post("/library", response_model=LibraryRead, status_code=201)
 def add_to_library(body: LibraryCreate, db: MongoDb) -> LibraryRead:
     if db.library.find_one({"game_id": body.rawg_id}, {"_id": 1}):
-        raise HTTPException(status_code=409, detail="Gra jest już w bibliotece")
+        raise HTTPException(status_code=409, detail="The game is already in your library")
 
     try:
         payload = rawg_client.get_game(body.rawg_id)
@@ -49,7 +49,7 @@ def add_to_library(body: LibraryCreate, db: MongoDb) -> LibraryRead:
     try:
         game = upsert_game(db, payload, description if isinstance(description, str) else None)
     except (KeyError, TypeError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail="Nie udało się pobrać danych z RAWG") from exc
+        raise HTTPException(status_code=502, detail="Could not load data from RAWG") from exc
 
     now = datetime.now(timezone.utc)
     entry = {
@@ -63,7 +63,7 @@ def add_to_library(body: LibraryCreate, db: MongoDb) -> LibraryRead:
     try:
         inserted = db.library.insert_one(entry)
     except DuplicateKeyError as exc:
-        raise HTTPException(status_code=409, detail="Gra jest już w bibliotece") from exc
+        raise HTTPException(status_code=409, detail="The game is already in your library") from exc
     entry["_id"] = inserted.inserted_id
     return _to_read(entry, game)
 
@@ -83,7 +83,7 @@ def update_library_entry(entry_id: str, body: LibraryUpdate, db: MongoDb) -> Lib
     entry.update(updates)
     game = db.games.find_one({"_id": entry["game_id"]})
     if game is None:
-        raise HTTPException(status_code=404, detail="Nie znaleziono gry")
+        raise HTTPException(status_code=404, detail="Game not found")
     return _to_read(entry, game)
 
 
@@ -98,10 +98,10 @@ def _get_entry(db: MongoDb, entry_id: str) -> dict:
     try:
         oid = ObjectId(entry_id)
     except InvalidId as exc:
-        raise HTTPException(status_code=404, detail="Nie znaleziono wpisu w bibliotece") from exc
+        raise HTTPException(status_code=404, detail="Library entry not found") from exc
     entry = db.library.find_one({"_id": oid})
     if entry is None:
-        raise HTTPException(status_code=404, detail="Nie znaleziono wpisu w bibliotece")
+        raise HTTPException(status_code=404, detail="Library entry not found")
     return entry
 
 

@@ -85,9 +85,9 @@ export type LibraryPatch = {
 export const libraryStatuses: LibraryStatus[] = ['backlog', 'playing', 'completed']
 
 export const libraryStatusLabels: Record<LibraryStatus, string> = {
-  backlog: 'Do zagrania',
-  playing: 'W trakcie',
-  completed: 'Ukończone',
+  backlog: 'Backlog',
+  playing: 'Playing',
+  completed: 'Completed',
 }
 
 export function isLibraryStatus(value: string): value is LibraryStatus {

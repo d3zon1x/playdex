@@ -8,10 +8,10 @@ from fastapi import HTTPException
 
 from app.core.config import settings
 
-# Gatunki i platformy zmieniają się rzadko, więc trzymamy je w pamięci.
+# Genres and platforms rarely change, so they are kept in memory.
 _REFERENCE_TTL_SECONDS = 24 * 60 * 60
 # Search pages are cached briefly: the age filter (app/services/age_filter.py) reads several RAWG
-# pages per request and "Załaduj więcej" would otherwise fetch them again, burning the API quota.
+# pages per request and "Load more" would otherwise fetch them again, burning the API quota.
 _SEARCH_TTL_SECONDS = 10 * 60
 _SEARCH_CACHE_SIZE = 256
 
@@ -141,9 +141,9 @@ rawg_client = _make_client()
 
 def raise_for_rawg(exc: Exception) -> NoReturn:
     if isinstance(exc, RawgNotConfiguredError):
-        raise HTTPException(status_code=503, detail="Brak klucza RAWG_API_KEY") from exc
+        raise HTTPException(status_code=503, detail="RAWG_API_KEY is not set") from exc
     if isinstance(exc, RawgRequestError):
         if exc.status_code == 404:
-            raise HTTPException(status_code=404, detail="Nie znaleziono gry") from exc
-        raise HTTPException(status_code=502, detail="Nie udało się pobrać danych z RAWG") from exc
+            raise HTTPException(status_code=404, detail="Game not found") from exc
+        raise HTTPException(status_code=502, detail="Could not load data from RAWG") from exc
     raise exc

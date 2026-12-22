@@ -14,6 +14,6 @@ describe('yearRangeError', () => {
   })
 
   it('reports "from" later than "to"', () => {
-    expect(yearRangeError(2021, 2020)).toMatch(/Rok od/)
+    expect(yearRangeError(2021, 2020)).toMatch(/From year/)
   })
 })

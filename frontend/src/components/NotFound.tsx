@@ -1,25 +1,31 @@
 import { Link } from 'react-router-dom'
+import { buttonPrimary, buttonSecondary } from '../lib/ui'
 
 type NotFoundProps = {
   title?: string
   message?: string
+  /** The big label on top; "404" by default, e.g. "17+" for an age-restricted game. */
+  badge?: string
 }
 
 export function NotFound({
-  title = 'Nie znaleziono strony',
-  message = 'Ta strona nie istnieje albo została przeniesiona.',
+  title = 'Page not found',
+  message = 'This page does not exist or has been moved.',
+  badge = '404',
 }: NotFoundProps) {
   return (
-    <section className="py-16 text-center">
-      <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Błąd 404</p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">{title}</h1>
-      <p className="mx-auto mt-3 max-w-md text-slate-400">{message}</p>
-      <div className="mt-8 flex justify-center gap-3 text-sm">
-        <Link to="/" className="rounded-full bg-white px-4 py-2 font-medium text-slate-950 hover:bg-slate-200">
-          Przeglądaj gry
+    <section className="flex min-h-[60vh] flex-col items-start justify-center gap-5 py-10">
+      <span className="text-[clamp(96px,18vw,180px)] font-bold leading-[0.85] tracking-[-0.06em] text-pd-accent">
+        {badge}
+      </span>
+      <h1 className="m-0 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <p className="m-0 max-w-md text-pd-muted">{message}</p>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <Link to="/" className={buttonPrimary}>
+          Discover games
         </Link>
-        <Link to="/library" className="rounded-full border border-white/15 px-4 py-2 hover:bg-white/10">
-          Moja biblioteka
+        <Link to="/library" className={buttonSecondary}>
+          My library
         </Link>
       </div>
     </section>

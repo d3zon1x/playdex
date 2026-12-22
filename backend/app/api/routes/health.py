@@ -12,6 +12,6 @@ def health(db: MongoDb) -> dict[str, str]:
     try:
         db.command("ping")
     except PyMongoError as exc:
-        raise HTTPException(status_code=503, detail="Baza danych niedostępna") from exc
-    # "mock" = katalog z danych przykładowych zamiast RAWG (frontend pokazuje wtedy baner)
+        raise HTTPException(status_code=503, detail="The database is unavailable") from exc
+    # "mock" = the catalog uses sample data instead of RAWG (the frontend then shows a banner)
     return {"status": "ok", "catalog": "mock" if settings.rawg_mock else "rawg"}

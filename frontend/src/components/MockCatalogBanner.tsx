@@ -6,11 +6,11 @@ export function MockCatalogBanner() {
   if (health.data?.catalog !== 'mock') return null
 
   return (
-    <div role="status" className="border-b border-amber-300/20 bg-amber-300/10">
-      <p className="mx-auto max-w-6xl px-6 py-2.5 text-sm text-amber-100">
-        <strong className="font-medium">Dane przykładowe.</strong> Katalog działa bez RAWG API i pokazuje listę 50
-        popularnych gier zapisaną w aplikacji. Wyszukiwanie i filtry działają tylko w jej obrębie, a oceny i daty są
-        przybliżone.
+    <div role="status" className="mx-auto max-w-6xl px-4 sm:px-6">
+      <p className="m-0 rounded-2xl bg-pd-accent-2 px-5 py-3 text-sm text-pd-on-accent">
+        <strong className="font-semibold">Sample data.</strong> The catalog runs without the RAWG API and shows a
+        built-in list of 50 popular games. Search and filters work within that list, and ratings and dates are
+        approximate.
       </p>
     </div>
   )

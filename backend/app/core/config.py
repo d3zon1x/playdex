@@ -10,8 +10,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     rawg_api_key: str = ""
     rawg_base_url: str = "https://api.rawg.io/api"
-    # Tryb awaryjny: katalog z danych przykładowych (app/data/mock_games.json) zamiast RAWG.
-    # Przydaje się bez klucza RAWG albo gdy RAWG nie działa (tak było 10–21.11.2026).
+    # Fallback mode: the catalog uses sample data (app/data/mock_games.json) instead of RAWG.
+    # Useful without a RAWG key or while RAWG is down (as it was 10–21.11.2026).
     rawg_mock: bool = False
 
     model_config = SettingsConfigDict(
