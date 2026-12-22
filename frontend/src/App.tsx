@@ -4,6 +4,7 @@ import { GamePage } from './pages/GamePage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { StatsPage } from './pages/StatsPage'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="games/:id" element={<GamePage />} />
         <Route path="library" element={<LibraryPage />} />
+        <Route path="stats" element={<StatsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
